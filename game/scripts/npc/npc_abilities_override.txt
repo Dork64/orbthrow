@@ -732,20 +732,6 @@
 			}
 		}
 	}
-	"bloodseeker_blood_bath"
-	{
-		"AbilityValues"
-		{
-			"AbilityCharges"
-			{
-				"value"	"0"
-			}
-			"AbilityChargeRestoreTime"
-			{
-				"value"	"15 14 13 12"
-			}
-		}
-	}
 	"crystal_maiden_crystal_nova"
 	{
 		"AbilityValues"
@@ -758,36 +744,6 @@
 			{
 				"value"	"11 10 9 8"
 				"special_bonus_unique_crystal_maiden_5"	"-4.5"
-			}
-		}
-	}
-	"faceless_void_time_walk"
-	{
-		"AbilityValues"
-		{
-			"AbilityCharges"
-			{
-				"value"	"0"
-			}
-			"AbilityChargeRestoreTime"
-			{
-				"value"	"21 16 11 6"
-				"special_bonus_unique_faceless_void_5"	"-1.0"
-			}
-		}
-	}
-	"luna_lucent_beam"
-	{
-		"AbilityValues"
-		{
-			"AbilityCharges"
-			{
-				"value"	"0"
-			}
-			"AbilityChargeRestoreTime"
-			{
-				"value"	"9.0 8.0 7.0 6.0"
-				"special_bonus_unique_luna_2"	"-2"
 			}
 		}
 	}
@@ -817,21 +773,6 @@
 			{
 				"value"	"18 16 14 12"
 				"special_bonus_unique_pudge_5"	"-4"
-			}
-		}
-	}
-	"queenofpain_blink"
-	{
-		"AbilityValues"
-		{
-			"AbilityCharges"
-			{
-				"value"	"0"
-			}
-			"AbilityChargeRestoreTime"
-			{
-				"value"	"12.0 10.0 8.0 6.0"
-				"special_bonus_unique_queen_of_pain_6"	"-2"
 			}
 		}
 	}

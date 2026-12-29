@@ -176,6 +176,16 @@ function ensureExtras(op: OrbPlayer, h: CDOTA_BaseNPC_Hero) {
         h.AddNewModifier(h, undefined, "modifier_orb_jugg_legend", {});
     if (h.GetUnitName() === "npc_dota_hero_pudge" && !h.HasModifier("modifier_orb_pudge_legend"))
         h.AddNewModifier(h, undefined, "modifier_orb_pudge_legend", {});
+    if (h.GetUnitName() === "npc_dota_hero_queenofpain" && !h.HasModifier("modifier_orb_queenofpain_legend"))
+        h.AddNewModifier(h, undefined, "modifier_orb_queenofpain_legend", {});
+    if (h.GetUnitName() === "npc_dota_hero_faceless_void" && !h.HasModifier("modifier_orb_faceless_void_legend"))
+        h.AddNewModifier(h, undefined, "modifier_orb_faceless_void_legend", {});
+    if (h.GetUnitName() === "npc_dota_hero_bloodseeker" && !h.HasModifier("modifier_orb_bloodseeker_legend"))
+        h.AddNewModifier(h, undefined, "modifier_orb_bloodseeker_legend", {});
+    if (h.GetUnitName() === "npc_dota_hero_drow_ranger" && !h.HasModifier("modifier_orb_drow_ranger_legend"))
+        h.AddNewModifier(h, undefined, "modifier_orb_drow_ranger_legend", {});
+    if (h.GetUnitName() === "npc_dota_hero_luna" && !h.HasModifier("modifier_orb_luna_legend"))
+        h.AddNewModifier(h, undefined, "modifier_orb_luna_legend", {});
     // Геройские слоты для повторного применения и объекты легендарок.
     if (h.GetUnitName() === "npc_dota_hero_mirana" && !h.HasModifier("modifier_orb_mirana_legend"))
         h.AddNewModifier(h, undefined, "modifier_orb_mirana_legend", {});

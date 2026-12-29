@@ -11,6 +11,17 @@ const FX_FILE = "modifiers/modifier_orb_fx";
 
 /** [имя модификатора, файл относительно scripts/vscripts без .lua] */
 export const MODIFIER_LINKS: [string, string][] = [
+    ["modifier_orb_queenofpain_legend", "modifiers/modifier_orb_queenofpain_legend"],
+    ["modifier_orb_queenofpain_wing", "modifiers/modifier_orb_queenofpain_legend"],
+    ["modifier_orb_faceless_void_legend", "modifiers/modifier_orb_faceless_void_legend"],
+    ["modifier_orb_faceless_void_future", "modifiers/modifier_orb_faceless_void_legend"],
+    ["modifier_orb_bloodseeker_legend", "modifiers/modifier_orb_bloodseeker_legend"],
+    ["modifier_orb_drow_ranger_legend", "modifiers/modifier_orb_drow_ranger_legend"],
+    ["modifier_orb_drow_fan_slow", "modifiers/modifier_orb_drow_ranger_legend"],
+    ["modifier_orb_luna_legend", "modifiers/modifier_orb_luna_legend"],
+    ["modifier_orb_luna_pin", "modifiers/modifier_orb_luna_legend"],
+    ["modifier_orb_luna_rend", "modifiers/modifier_orb_luna_legend"],
+    ["modifier_orb_luna_dark", "modifiers/modifier_orb_luna_legend"],
     ["modifier_orb_battle_shield", "modifiers/modifier_orb_battle_shield"],
     ["modifier_orb_tusk", "modifiers/modifier_orb_tusk"],
     ["modifier_orb_tusk_stance", "modifiers/modifier_orb_tusk"],

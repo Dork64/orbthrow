@@ -35,8 +35,33 @@ local ITEM_ICONS = {
     l_second_wind = "item_heart",
     l_defiance = "item_armlet"
 }
+local DUEL_ICONS = {
+    qop_l_strike = "queenofpain_q",
+    qop_l_blink = "queenofpain_w",
+    qop_l_scream = "queenofpain_e",
+    qop_l_wave = "queenofpain_r",
+    void_l_walk = "faceless_void_q",
+    void_l_dilation = "faceless_void_w",
+    void_l_lock = "faceless_void_e",
+    void_l_chrono = "faceless_void_r",
+    bs_l_rage = "bloodseeker_q",
+    bs_l_rite = "bloodseeker_w",
+    bs_l_thirst = "bloodseeker_e",
+    bs_l_rupture = "bloodseeker_r",
+    drow_l_blizzard = "drow_ranger_q",
+    drow_l_tempest = "drow_ranger_w",
+    drow_l_volley = "drow_ranger_e",
+    drow_l_eagle = "drow_ranger_r",
+    luna_l_beam = "luna_q",
+    luna_l_orbit = "luna_w",
+    luna_l_glaive = "luna_e",
+    luna_l_moonhunt = "luna_r"
+}
 --- Иконка сферы для интерфейса.
 function ____exports.orbIcon(id)
+    if DUEL_ICONS[id] ~= nil then
+        return "d:" .. DUEL_ICONS[id]
+    end
     local item = ITEM_ICONS[id]
     if item ~= nil then
         return "i:" .. item

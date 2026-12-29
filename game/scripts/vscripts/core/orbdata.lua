@@ -4508,11 +4508,10 @@ ____exports.UPGRADE_DEFS = {
         hero = "npc_dota_hero_bloodseeker",
         branch = "Q",
         ability = "bloodseeker_bloodrage",
-        mods = {{key = "attack_speed", add = 60, unit = "", base = 130}},
+        mods = {},
         cd = 0,
         max = 1,
-        code = false,
-        awmods = {{key = "spell_amp", add = 20, unit = "", base = 24}}
+        code = true
     },
     {
         id = "bs_l_rite",
@@ -4520,10 +4519,10 @@ ____exports.UPGRADE_DEFS = {
         hero = "npc_dota_hero_bloodseeker",
         branch = "W",
         ability = "bloodseeker_blood_bath",
-        mods = {{key = "radius", add = 100, unit = "", base = 600}},
+        mods = {},
         cd = 0,
         max = 1,
-        code = false
+        code = true
     },
     {
         id = "bs_l_thirst",
@@ -4531,10 +4530,10 @@ ____exports.UPGRADE_DEFS = {
         hero = "npc_dota_hero_bloodseeker",
         branch = "E",
         ability = "bloodseeker_thirst",
-        mods = {{key = "visibility_threshold_pct", add = 25, unit = "", base = 25}, {key = "max_bonus_pct", add = 25, unit = "", base = 25}, {key = "invis_threshold_pct", add = 25, unit = "", base = 25}},
+        mods = {},
         cd = 0,
         max = 1,
-        code = false
+        code = true
     },
     {
         id = "bs_l_rupture",
@@ -4542,10 +4541,10 @@ ____exports.UPGRADE_DEFS = {
         hero = "npc_dota_hero_bloodseeker",
         branch = "R",
         ability = "bloodseeker_rupture",
-        mods = {{key = "duration", add = 1.5, unit = "", base = 11}, {key = "movement_damage_pct", add = 10, unit = "", base = 55}},
+        mods = {},
         cd = 0,
         max = 1,
-        code = false
+        code = true
     },
     {
         id = "bb_p_splash",
@@ -5209,10 +5208,10 @@ ____exports.UPGRADE_DEFS = {
         hero = "npc_dota_hero_drow_ranger",
         branch = "W",
         ability = "drow_ranger_wave_of_silence",
-        mods = {{key = "silence_duration", add = 1, unit = "", base = 6}},
+        mods = {},
         cd = 0,
         max = 1,
-        code = false
+        code = true
     },
     {
         id = "drow_l_volley",
@@ -5220,10 +5219,10 @@ ____exports.UPGRADE_DEFS = {
         hero = "npc_dota_hero_drow_ranger",
         branch = "E",
         ability = "drow_ranger_multishot",
-        mods = {{key = "arrow_count_per_wave", add = 1, unit = "", base = 4}, {key = "arrow_damage_pct", add = 15, unit = "", base = 140}},
+        mods = {},
         cd = 0,
         max = 1,
-        code = false
+        code = true
     },
     {
         id = "drow_l_eagle",
@@ -5231,11 +5230,10 @@ ____exports.UPGRADE_DEFS = {
         hero = "npc_dota_hero_drow_ranger",
         branch = "R",
         ability = "drow_ranger_marksmanship",
-        mods = {{key = "chance", add = 10, unit = "", base = 40}, {key = "bonus_damage", add = 40, unit = "", base = 90}},
+        mods = {},
         cd = 0,
         max = 1,
-        code = false,
-        awmods = {{key = "chance", add = 10, unit = "", base = 40}}
+        code = true
     },
     {
         id = "drow_m_wavehop",
@@ -5607,10 +5605,10 @@ ____exports.UPGRADE_DEFS = {
         hero = "npc_dota_hero_faceless_void",
         branch = "Q",
         ability = "faceless_void_time_walk",
-        mods = {{key = "range", add = 200, unit = "", base = 800}},
+        mods = {},
         cd = 0,
         max = 1,
-        code = false
+        code = true
     },
     {
         id = "void_l_dilation",
@@ -5618,11 +5616,10 @@ ____exports.UPGRADE_DEFS = {
         hero = "npc_dota_hero_faceless_void",
         branch = "W",
         ability = "faceless_void_time_dilation",
-        mods = {{key = "radius", add = 150, unit = "", base = 700}, {key = "duration", add = 1, unit = "", base = 9}},
+        mods = {},
         cd = 0,
         max = 1,
-        code = false,
-        mech = true
+        code = true
     },
     {
         id = "void_l_lock",
@@ -5630,11 +5627,10 @@ ____exports.UPGRADE_DEFS = {
         hero = "npc_dota_hero_faceless_void",
         branch = "E",
         ability = "faceless_void_time_lock",
-        mods = {{key = "chance_pct", add = 10, unit = "", base = 24}, {key = "bonus_damage", add = 20, unit = "", base = 30}},
+        mods = {},
         cd = 0,
         max = 1,
-        code = false,
-        awmods = {{key = "duration", add = 0.3, unit = "", base = 0.5}}
+        code = true
     },
     {
         id = "void_l_chrono",
@@ -6363,11 +6359,10 @@ ____exports.UPGRADE_DEFS = {
         hero = "npc_dota_hero_luna",
         branch = "Q",
         ability = "luna_lucent_beam",
-        mods = {{key = "beam_damage", add = 75, unit = "", base = 300}},
+        mods = {},
         cd = 0,
         max = 1,
-        code = false,
-        awmods = {{key = "stun_duration", add = 0.4, unit = "", base = 0.6}}
+        code = true
     },
     {
         id = "luna_l_orbit",
@@ -6375,11 +6370,10 @@ ____exports.UPGRADE_DEFS = {
         hero = "npc_dota_hero_luna",
         branch = "W",
         ability = "luna_lunar_orbit",
-        mods = {{key = "rotating_glaives", add = 2, unit = "", base = 4}, {key = "rotating_glaives_collision_damage", add = 20, unit = "", base = 40}},
+        mods = {},
         cd = 0,
         max = 1,
-        code = false,
-        awmods = {{key = "rotating_glaives_speed", add = 40, unit = "", base = 160}}
+        code = true
     },
     {
         id = "luna_l_glaive",
@@ -6387,11 +6381,10 @@ ____exports.UPGRADE_DEFS = {
         hero = "npc_dota_hero_luna",
         branch = "E",
         ability = "luna_moon_glaive",
-        mods = {{key = "bounces", add = 1, unit = "", base = 6}},
+        mods = {},
         cd = 0,
         max = 1,
-        code = false,
-        awmods = {{key = "range", add = 100, unit = "", base = 500}}
+        code = true
     },
     {
         id = "luna_l_moonhunt",
@@ -7939,10 +7932,10 @@ ____exports.UPGRADE_DEFS = {
         hero = "npc_dota_hero_queenofpain",
         branch = "Q",
         ability = "queenofpain_shadow_strike",
-        mods = {{key = "strike_damage", add = 80, unit = "", base = 140}, {key = "duration_damage", add = 30, unit = "", base = 100}},
+        mods = {},
         cd = 0,
         max = 1,
-        code = false
+        code = true
     },
     {
         id = "qop_l_blink",
@@ -7961,11 +7954,10 @@ ____exports.UPGRADE_DEFS = {
         hero = "npc_dota_hero_queenofpain",
         branch = "E",
         ability = "queenofpain_scream_of_pain",
-        mods = {{key = "damage", add = 100, unit = "", base = 345}, {key = "area_of_effect", add = 150, unit = "", base = 600}},
+        mods = {},
         cd = 0,
         max = 1,
-        code = false,
-        awmods = {{key = "damage", add = 100, unit = "", base = 345}}
+        code = true
     },
     {
         id = "qop_l_wave",
@@ -7973,10 +7965,10 @@ ____exports.UPGRADE_DEFS = {
         hero = "npc_dota_hero_queenofpain",
         branch = "R",
         ability = "queenofpain_sonic_wave",
-        mods = {{key = "damage", add = 150, unit = "", base = 585}, {key = "final_aoe", add = 150, unit = "", base = 450}},
+        mods = {},
         cd = 0,
         max = 1,
-        code = false
+        code = true
     },
     {
         id = "qop_m_endless",

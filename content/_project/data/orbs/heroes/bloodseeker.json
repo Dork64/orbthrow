@@ -220,21 +220,12 @@
    "r": "purple",
    "branch": "W",
    "ab": "bloodseeker_blood_bath",
-   "fx": [
-    {
-     "t": "pull",
-     "at": "point",
-     "radius": "radius",
-     "dist": 300,
-     "delay": 0.5,
-     "pfx": "particles/units/heroes/hero_dark_seer/dark_seer_vacuum.vpcf"
-    }
-   ],
    "ru": "Зов крови",
    "en": "Call of Blood",
-   "ru_d": "Blood Rite стягивает врагов к центру перед взрывом",
-   "en_d": "Blood Rite drags enemies to its center before it erupts",
-   "mech": 1
+   "ru_d": "Через 0,5 с Blood Rite стягивает врагов к центру на расстояние до 300. Это также предел общей тяги с Пастью близнецов.",
+   "en_d": "After 0.5s Blood Rite pulls enemies up to 300 inward. This is also the combined pull cap with Twin Maw.",
+   "mech": 1,
+   "code": true
   },
   {
    "id": "bs_m_pounce",
@@ -259,114 +250,52 @@
    "r": "legend",
    "branch": "Q",
    "ab": "bloodseeker_bloodrage",
-   "mods": "attack_speed:+60",
-   "awmods": "spell_amp:+20",
-   "fx": [
-    {
-     "t": "buff",
-     "dur": "duration",
-     "props": {
-      "ls": 15
-     }
-    }
-   ],
-   "ru": "Безумие",
-   "en": "Madness",
-   "ru_d": "Bloodrage: +60 скорости атаки и 15% вампиризма",
-   "en_d": "Bloodrage: +60 attack speed and 15% lifesteal",
-   "ru_aw": "Пробуждение: усиление способностей +20%",
-   "en_aw": "Awakening: +20% spell amplification"
+   "ru": "Второе сердце",
+   "en": "Second Heart",
+   "ru_d": "Под своим Bloodrage смертельный удар врага оставляет 1 здоровья. За 2 с дважды раните настоящего героя обычной атакой или погибнете. Лечение заблокировано до второго удара. Он наносит ещё 180 магического урона и возвращает 20% здоровья. КД 60 с.",
+   "en_d": "During your own Bloodrage a lethal enemy hit leaves you at 1 HP. Damage real heroes with two normal attacks in 2s or die. Healing is blocked until the second hit deals 180 bonus magic damage and restores 20% health. 60s cooldown.",
+   "ru_aw": "Пробуждение: КД снижается до 45 с.",
+   "en_aw": "Awakening: Cooldown drops to 45s.",
+   "code": true
   },
   {
    "id": "bs_l_rite",
    "r": "legend",
    "branch": "W",
    "ab": "bloodseeker_blood_bath",
-   "mods": "radius:+100",
-   "fx": [
-    {
-     "t": "charges",
-     "n": 1,
-     "aw": {
-      "n": 2
-     }
-    }
-   ],
-   "ru": "Кровавая жатва",
-   "en": "Blood Harvest",
-   "ru_d": "У Blood Rite есть запасной заряд, радиус +100",
-   "en_d": "Blood Rite gets a spare charge, radius +100",
-   "ru_aw": "Пробуждение: 2 запасных заряда",
-   "en_aw": "Awakening: 2 spare charges"
+   "ru": "Пасть близнецов",
+   "en": "Twin Maw",
+   "ru_d": "За последнюю секунду Blood Rite клыки сходятся к центру. Со стороны Сикера при касте открыт проход в 90°. Клыки один раз тянут врага на 220 к центру. Вместе с Зовом крови предел 300 за ритуал.",
+   "en_d": "In the final second of Blood Rite fangs close in, leaving a 90° exit towards your cast position. They pull each enemy inward once by 220, capped at 300 per rite with Call of Blood.",
+   "ru_aw": "Пробуждение: Клыки также наносят 120 магического урона.",
+   "en_aw": "Awakening: Fangs also deal 120 magic damage.",
+   "code": true
   },
   {
    "id": "bs_l_thirst",
    "r": "legend",
    "branch": "E",
    "ab": "bloodseeker_thirst",
-   "mods": "visibility_threshold_pct:+25;max_bonus_pct:+25;invis_threshold_pct:+25",
-   "fx": [
-    {
-     "t": "passive",
-     "props": {
-      "dmgc": 25
-     },
-     "aw": {
-      "props": {
-       "dmgc": 45
-      }
-     }
-    }
-   ],
-   "ru": "Вечная жажда",
-   "en": "Endless Thirst",
-   "ru_d": "Thirst видит героев ниже 50% здоровья и ускоряет сильнее; +25 урона атаки",
-   "en_d": "Thirst reveals heroes below 50% health and speeds up more; +25 attack damage",
-   "ru_aw": "Пробуждение: +45 урона",
-   "en_aw": "Awakening: +45 damage"
+   "ru": "Пульс добычи",
+   "en": "Prey Pulse",
+   "ru_d": "Повторите приказ атаки видимого раненого героя на расстоянии 300–750 за 0,35 с до пульса, чтобы прыгнуть с ударом в его прежнюю точку. Общий интервал 3 с, при здоровье цели ниже 50% — 1,8 с. Корни блокируют прыжок.",
+   "en_d": "Repeat an attack order on a visible wounded hero 300–750 away in the 0.35s before a pulse to leap and strike at their old position. Shared pulse every 3s or 1.8s below half target health. Roots prevent leaping.",
+   "ru_aw": "Пробуждение: Дальность прыжка увеличивается до 900.",
+   "en_aw": "Awakening: Leap range increases to 900.",
+   "code": true
   },
   {
    "id": "bs_l_rupture",
    "r": "legend",
    "branch": "R",
    "ab": "bloodseeker_rupture",
-   "mods": "duration:+1.5;movement_damage_pct:+10",
-   "ru": "Разрыв артерий",
-   "en": "Severed Arteries",
-   "ru_d": "Rupture длится на 1,5 с дольше и сильнее наказывает за бег (+10 п. п.). Blood Rite по цели под вашим Rupture добавляет 150 магического урона и режет лечение на 20% на 2,5 с.",
-   "en_d": "Rupture lasts 1.5 s longer and gains 10 points of movement damage. Blood Rite hitting a target under your Rupture adds 150 magic damage and reduces healing by 20% for 2.5 s.",
-   "ru_aw": "Пробуждение: 220 урона Blood Rite и −30% лечения.",
-   "en_aw": "Awakening: 220 bonus Blood Rite damage and 30% healing reduction.",
-   "fx": [
-    {
-     "t": "hit",
-     "by": "ab",
-     "heroOnly": 1,
-     "icd": 4,
-     "ab": "bloodseeker_blood_bath",
-     "cond": "own:modifier_bloodseeker_rupture",
-     "extra": {
-      "flat": 150,
-      "type": "magic"
-     },
-     "debuff": {
-      "dur": 2.5,
-      "props": {
-       "healred": 20
-      }
-     },
-     "aw": {
-      "extra": {
-       "flat": 220
-      },
-      "debuff": {
-       "props": {
-        "healred": 30
-       }
-      }
-     }
-    }
-   ]
+   "ru": "Переливание",
+   "en": "Transfusion",
+   "ru_d": "Раз в секунду бегущая цель Rupture оставляет сгусток. Через 0,5 с он ползёт к вам и лечит на 50% урона от движения. Жертва может растоптать его. После 0,6 с на месте ваша атака вместо этого наносит ещё 140 магического урона и лечит на 140.",
+   "en_d": "Once per second a running Rupture victim drops a clot. After 0.5s it crawls to you and heals for 50% of movement damage. The victim can trample it. After 0.6s stationary your attack instead deals 140 bonus magic damage and heals for 140.",
+   "ru_aw": "Пробуждение: Сгустки возвращают 75% урона, прямое переливание наносит и лечит 200.",
+   "en_aw": "Awakening: Clots restore 75% of damage. Direct transfusion deals and heals 200.",
+   "code": true
   }
  ]
 }

@@ -1,0 +1,183 @@
+<!-- kv3 encoding:text:version{e21c7f3c-8a33-41c5-9977-a76d3a32aa0d} format:generic:version{7412167c-06e9-4698-aff2-e63eb59037e7} -->
+{
+    Orbthrow.Duel.queenofpain_q =
+    {
+        type = "dota_src1_3d"
+        volume = 0.65
+        pitch = 1.0
+        soundlevel = 80.0
+        limiter_on = 1.0
+        vsnd_files = "sounds/orbthrow/duel/queenofpain_q.vsnd"
+    }
+    Orbthrow.Duel.queenofpain_w =
+    {
+        type = "dota_src1_3d"
+        volume = 0.65
+        pitch = 1.0
+        soundlevel = 80.0
+        limiter_on = 1.0
+        vsnd_files = "sounds/orbthrow/duel/queenofpain_w.vsnd"
+    }
+    Orbthrow.Duel.queenofpain_e =
+    {
+        type = "dota_src1_3d"
+        volume = 0.65
+        pitch = 1.0
+        soundlevel = 80.0
+        limiter_on = 1.0
+        vsnd_files = "sounds/orbthrow/duel/queenofpain_e.vsnd"
+    }
+    Orbthrow.Duel.queenofpain_r =
+    {
+        type = "dota_src1_3d"
+        volume = 0.65
+        pitch = 1.0
+        soundlevel = 80.0
+        limiter_on = 1.0
+        vsnd_files = "sounds/orbthrow/duel/queenofpain_r.vsnd"
+    }
+    Orbthrow.Duel.faceless_void_q =
+    {
+        type = "dota_src1_3d"
+        volume = 0.65
+        pitch = 1.0
+        soundlevel = 80.0
+        limiter_on = 1.0
+        vsnd_files = "sounds/orbthrow/duel/faceless_void_q.vsnd"
+    }
+    Orbthrow.Duel.faceless_void_w =
+    {
+        type = "dota_src1_3d"
+        volume = 0.65
+        pitch = 1.0
+        soundlevel = 80.0
+        limiter_on = 1.0
+        vsnd_files = "sounds/orbthrow/duel/faceless_void_w.vsnd"
+    }
+    Orbthrow.Duel.faceless_void_e =
+    {
+        type = "dota_src1_3d"
+        volume = 0.65
+        pitch = 1.0
+        soundlevel = 80.0
+        limiter_on = 1.0
+        vsnd_files = "sounds/orbthrow/duel/faceless_void_e.vsnd"
+    }
+    Orbthrow.Duel.faceless_void_r =
+    {
+        type = "dota_src1_3d"
+        volume = 0.65
+        pitch = 1.0
+        soundlevel = 80.0
+        limiter_on = 1.0
+        vsnd_files = "sounds/orbthrow/duel/faceless_void_r.vsnd"
+    }
+    Orbthrow.Duel.bloodseeker_q =
+    {
+        type = "dota_src1_3d"
+        volume = 0.65
+        pitch = 1.0
+        soundlevel = 80.0
+        limiter_on = 1.0
+        vsnd_files = "sounds/orbthrow/duel/bloodseeker_q.vsnd"
+    }
+    Orbthrow.Duel.bloodseeker_w =
+    {
+        type = "dota_src1_3d"
+        volume = 0.65
+        pitch = 1.0
+        soundlevel = 80.0
+        limiter_on = 1.0
+        vsnd_files = "sounds/orbthrow/duel/bloodseeker_w.vsnd"
+    }
+    Orbthrow.Duel.bloodseeker_e =
+    {
+        type = "dota_src1_3d"
+        volume = 0.65
+        pitch = 1.0
+        soundlevel = 80.0
+        limiter_on = 1.0
+        vsnd_files = "sounds/orbthrow/duel/bloodseeker_e.vsnd"
+    }
+    Orbthrow.Duel.bloodseeker_r =
+    {
+        type = "dota_src1_3d"
+        volume = 0.65
+        pitch = 1.0
+        soundlevel = 80.0
+        limiter_on = 1.0
+        vsnd_files = "sounds/orbthrow/duel/bloodseeker_r.vsnd"
+    }
+    Orbthrow.Duel.drow_ranger_q =
+    {
+        type = "dota_src1_3d"
+        volume = 0.65
+        pitch = 1.0
+        soundlevel = 80.0
+        limiter_on = 1.0
+        vsnd_files = "sounds/orbthrow/duel/drow_ranger_q.vsnd"
+    }
+    Orbthrow.Duel.drow_ranger_w =
+    {
+        type = "dota_src1_3d"
+        volume = 0.65
+        pitch = 1.0
+        soundlevel = 80.0
+        limiter_on = 1.0
+        vsnd_files = "sounds/orbthrow/duel/drow_ranger_w.vsnd"
+    }
+    Orbthrow.Duel.drow_ranger_e =
+    {
+        type = "dota_src1_3d"
+        volume = 0.65
+        pitch = 1.0
+        soundlevel = 80.0
+        limiter_on = 1.0
+        vsnd_files = "sounds/orbthrow/duel/drow_ranger_e.vsnd"
+    }
+    Orbthrow.Duel.drow_ranger_r =
+    {
+        type = "dota_src1_3d"
+        volume = 0.65
+        pitch = 1.0
+        soundlevel = 80.0
+        limiter_on = 1.0
+        vsnd_files = "sounds/orbthrow/duel/drow_ranger_r.vsnd"
+    }
+    Orbthrow.Duel.luna_q =
+    {
+        type = "dota_src1_3d"
+        volume = 0.65
+        pitch = 1.0
+        soundlevel = 80.0
+        limiter_on = 1.0
+        vsnd_files = "sounds/orbthrow/duel/luna_q.vsnd"
+    }
+    Orbthrow.Duel.luna_w =
+    {
+        type = "dota_src1_3d"
+        volume = 0.65
+        pitch = 1.0
+        soundlevel = 80.0
+        limiter_on = 1.0
+        vsnd_files = "sounds/orbthrow/duel/luna_w.vsnd"
+    }
+    Orbthrow.Duel.luna_e =
+    {
+        type = "dota_src1_3d"
+        volume = 0.65
+        pitch = 1.0
+        soundlevel = 80.0
+        limiter_on = 1.0
+        vsnd_files = "sounds/orbthrow/duel/luna_e.vsnd"
+    }
+    Orbthrow.Duel.luna_r =
+    {
+        type = "dota_src1_3d"
+        volume = 0.65
+        pitch = 1.0
+        soundlevel = 80.0
+        limiter_on = 1.0
+        vsnd_files = "sounds/orbthrow/duel/luna_r.vsnd"
+    }
+}

@@ -165,19 +165,6 @@ ____exports.FX_LIST = {
         icon = "bloodseeker_blood_bath"
     },
     {
-        ab = "bloodseeker_blood_bath",
-        t = "pull",
-        at = "point",
-        radius = "radius",
-        dist = 300,
-        delay = 0.5,
-        pfx = "particles/units/heroes/hero_dark_seer/dark_seer_vacuum.vpcf",
-        key = "bs_m_gather_1",
-        orb = "bs_m_gather",
-        hero = "npc_dota_hero_bloodseeker",
-        icon = "bloodseeker_blood_bath"
-    },
-    {
         ab = "bloodseeker_rupture",
         t = "dash",
         dist = 900,
@@ -186,51 +173,6 @@ ____exports.FX_LIST = {
         orb = "bs_m_pounce",
         hero = "npc_dota_hero_bloodseeker",
         icon = "bloodseeker_rupture"
-    },
-    {
-        ab = "bloodseeker_bloodrage",
-        t = "buff",
-        dur = "duration",
-        props = {ls = 15},
-        key = "bs_l_rage_1",
-        orb = "bs_l_rage",
-        hero = "npc_dota_hero_bloodseeker",
-        icon = "bloodseeker_bloodrage"
-    },
-    {
-        ab = "bloodseeker_blood_bath",
-        t = "charges",
-        n = 1,
-        aw = {n = 2},
-        key = "bs_l_rite_1",
-        orb = "bs_l_rite",
-        hero = "npc_dota_hero_bloodseeker",
-        icon = "bloodseeker_blood_bath"
-    },
-    {
-        ab = "bloodseeker_thirst",
-        t = "passive",
-        props = {dmgc = 25},
-        aw = {props = {dmgc = 45}},
-        key = "bs_l_thirst_1",
-        orb = "bs_l_thirst",
-        hero = "npc_dota_hero_bloodseeker",
-        icon = "bloodseeker_thirst"
-    },
-    {
-        ab = "bloodseeker_blood_bath",
-        t = "hit",
-        by = "ab",
-        heroOnly = 1,
-        icd = 4,
-        cond = "own:modifier_bloodseeker_rupture",
-        extra = {flat = 150, type = "magic"},
-        debuff = {dur = 2.5, props = {healred = 20}},
-        aw = {extra = {flat = 220}, debuff = {props = {healred = 30}}},
-        key = "bs_l_rupture_1",
-        orb = "bs_l_rupture",
-        hero = "npc_dota_hero_bloodseeker",
-        icon = "bloodseeker_blood_bath"
     },
     {
         ab = "bristleback_viscous_nasal_goo",
@@ -894,53 +836,6 @@ ____exports.FX_LIST = {
         icon = "drow_ranger_marksmanship"
     },
     {
-        ab = "drow_ranger_frost_arrows",
-        t = "hit",
-        by = "attack",
-        heroOnly = 1,
-        extra = {atk = 20, type = "magic"},
-        debuff = {props = {as = -20}, dur = 1.5},
-        aw = {extra = {atk = 35}},
-        key = "drow_l_blizzard_1",
-        orb = "drow_l_blizzard",
-        hero = "npc_dota_hero_drow_ranger",
-        icon = "drow_ranger_frost_arrows"
-    },
-    {
-        ab = "drow_ranger_wave_of_silence",
-        t = "blast",
-        at = "self",
-        delay = 0,
-        radius = 600,
-        dmg = 200,
-        type = "magic",
-        aw = {dmg = 350},
-        key = "drow_l_tempest_1",
-        orb = "drow_l_tempest",
-        hero = "npc_dota_hero_drow_ranger",
-        icon = "drow_ranger_wave_of_silence"
-    },
-    {
-        ab = "drow_ranger_multishot",
-        t = "buff",
-        dur = 5,
-        props = {as = 45, range = 75},
-        aw = {props = {as = 65, range = 115}},
-        key = "drow_l_volley_1",
-        orb = "drow_l_volley",
-        hero = "npc_dota_hero_drow_ranger",
-        icon = "drow_ranger_multishot"
-    },
-    {
-        ab = "drow_ranger_marksmanship",
-        t = "passive",
-        props = {agi = 15},
-        key = "drow_l_eagle_1",
-        orb = "drow_l_eagle",
-        hero = "npc_dota_hero_drow_ranger",
-        icon = "drow_ranger_marksmanship"
-    },
-    {
         ab = "drow_ranger_wave_of_silence",
         t = "dash",
         dist = 450,
@@ -1261,43 +1156,6 @@ ____exports.FX_LIST = {
         type = "magic",
         key = "void_m_rifts_1",
         orb = "void_m_rifts",
-        hero = "npc_dota_hero_faceless_void",
-        icon = "faceless_void_chronosphere"
-    },
-    {
-        ab = "faceless_void_time_walk",
-        t = "charges",
-        n = 1,
-        aw = {n = 2},
-        key = "void_l_walk_1",
-        orb = "void_l_walk",
-        hero = "npc_dota_hero_faceless_void",
-        icon = "faceless_void_time_walk"
-    },
-    {
-        ab = "faceless_void_time_dilation",
-        t = "zone",
-        at = "self",
-        radius = 425,
-        dur = 3,
-        every = 1,
-        dmg = 0,
-        entryDmg = 115,
-        debuff = {dur = 1.2, props = {ms = -20}},
-        aw = {entryDmg = 175},
-        key = "void_l_dilation_1",
-        orb = "void_l_dilation",
-        hero = "npc_dota_hero_faceless_void",
-        icon = "faceless_void_time_dilation"
-    },
-    {
-        ab = "faceless_void_chronosphere",
-        t = "buff",
-        dur = "duration",
-        props = {as = 75, dmg = 14},
-        aw = {props = {as = 105, dmg = 22}},
-        key = "void_l_chrono_1",
-        orb = "void_l_chrono",
         hero = "npc_dota_hero_faceless_void",
         icon = "faceless_void_chronosphere"
     },
@@ -1854,41 +1712,6 @@ ____exports.FX_LIST = {
         heal = 25,
         key = "luna_p_harvest_1",
         orb = "luna_p_harvest",
-        hero = "npc_dota_hero_luna",
-        icon = "luna_eclipse"
-    },
-    {
-        ab = "luna_lucent_beam",
-        t = "charges",
-        n = 1,
-        key = "luna_l_beam_1",
-        orb = "luna_l_beam",
-        hero = "npc_dota_hero_luna",
-        icon = "luna_lucent_beam"
-    },
-    {
-        ab = "luna_moon_glaive",
-        t = "hit",
-        by = "attack",
-        heroOnly = 1,
-        icd = 1.25,
-        every = 3,
-        extra = {atk = 42, type = "phys"},
-        heal = 25,
-        aw = {extra = {atk = 62}, heal = 35},
-        key = "luna_l_glaive_1",
-        orb = "luna_l_glaive",
-        hero = "npc_dota_hero_luna",
-        icon = "luna_moon_glaive"
-    },
-    {
-        ab = "luna_eclipse",
-        t = "buff",
-        dur = 8,
-        props = {as = 70, range = 150},
-        aw = {props = {as = 100, range = 200}},
-        key = "luna_l_moonhunt_1",
-        orb = "luna_l_moonhunt",
         hero = "npc_dota_hero_luna",
         icon = "luna_eclipse"
     },
@@ -2951,50 +2774,6 @@ ____exports.FX_LIST = {
         cdpct = 50,
         key = "qop_p_encore_1",
         orb = "qop_p_encore",
-        hero = "npc_dota_hero_queenofpain",
-        icon = "queenofpain_sonic_wave"
-    },
-    {
-        ab = "queenofpain_shadow_strike",
-        t = "hit",
-        by = "ab",
-        heroOnly = 1,
-        splash = {radius = 300, pct = 0},
-        aw = {splash = {pct = 60}},
-        key = "qop_l_strike_1",
-        orb = "qop_l_strike",
-        hero = "npc_dota_hero_queenofpain",
-        icon = "queenofpain_shadow_strike"
-    },
-    {
-        ab = "queenofpain_blink",
-        t = "charges",
-        n = 1,
-        key = "qop_l_blink_1",
-        orb = "qop_l_blink",
-        hero = "npc_dota_hero_queenofpain",
-        icon = "queenofpain_blink"
-    },
-    {
-        ab = "queenofpain_blink",
-        t = "buff",
-        dur = 2.5,
-        props = {ms = 17},
-        shield = {base = 120, dur = 2.5},
-        aw = {props = {ms = 23}, shield = {base = 190}},
-        key = "qop_l_blink_2",
-        orb = "qop_l_blink",
-        hero = "npc_dota_hero_queenofpain",
-        icon = "queenofpain_blink"
-    },
-    {
-        ab = "queenofpain_sonic_wave",
-        t = "kill",
-        by = "ab",
-        cdpct = 0,
-        aw = {cdpct = 100},
-        key = "qop_l_wave_1",
-        orb = "qop_l_wave",
         hero = "npc_dota_hero_queenofpain",
         icon = "queenofpain_sonic_wave"
     },

@@ -21,8 +21,8 @@
    ],
    "ru": "Яд Королевы",
    "en": "Queen's Venom",
-   "ru_d": "Shadow Strike снижает сопротивление магии героя на 8% на 6 с",
-   "en_d": "Shadow Strike reduces a hero's magic resistance by 8% for 6 s"
+   "ru_d": "Shadow Strike снижает сопротивление магии героя на 8% на 6 с. Разрыв нити наносит ещё 60 магического урона.",
+   "en_d": "Shadow Strike reduces a hero's magic resistance by 8% for 6 s. Snapping the thread deals 60 bonus magical damage."
   },
   {
    "id": "qop_p_sip",
@@ -39,8 +39,8 @@
    ],
    "ru": "Глоток крови",
    "en": "Blood Sip",
-   "ru_d": "Shadow Strike лечит на 30% урона по героям",
-   "en_d": "Shadow Strike heals for 30% of its damage to heroes"
+   "ru_d": "Shadow Strike лечит на 30% урона по героям. Лечение шва срабатывает до 350.",
+   "en_d": "Shadow Strike heals for 30% of its damage to heroes. Close suture triggers within 350."
   },
   {
    "id": "qop_p_masquerade",
@@ -59,8 +59,8 @@
    ],
    "ru": "Маскарад",
    "en": "Masquerade",
-   "ru_d": "После Blink: +6 брони и 25% уклонения на 3 с",
-   "en_d": "After Blink: +6 armor and 25% evasion for 3 s"
+   "ru_d": "После Blink: +6 брони и 25% уклонения на 3 с. Крыло ждёт атаку ещё 0,4 с.",
+   "en_d": "After Blink: +6 armor and 25% evasion for 3 s. The wing waits 0.4s longer."
   },
   {
    "id": "qop_p_rush",
@@ -78,8 +78,8 @@
    ],
    "ru": "Порыв",
    "en": "Rush",
-   "ru_d": "После Blink +25% скорости бега на 3 с",
-   "en_d": "After Blink +25% movement speed for 3 s"
+   "ru_d": "После Blink +25% скорости бега на 3 с. Режущая полоса шире на 40 с каждой стороны.",
+   "en_d": "After Blink +25% movement speed for 3 s. The cut extends 40 farther on each side."
   },
   {
    "id": "qop_p_echo",
@@ -96,8 +96,8 @@
    ],
    "ru": "Эхо крика",
    "en": "Scream Echo",
-   "ru_d": "Scream of Pain лечит на 25% урона по героям",
-   "en_d": "Scream of Pain heals for 25% of its damage to heroes"
+   "ru_d": "Scream of Pain лечит на 25% урона по героям. При поглощении крик охватывает ещё 125.",
+   "en_d": "Scream of Pain heals for 25% of its damage to heroes. Absorbing a hit adds 125 scream radius."
   },
   {
    "id": "qop_p_haste",
@@ -119,8 +119,8 @@
    ],
    "ru": "Ускорение",
    "en": "Haste",
-   "ru_d": "Каждый герой, задетый Scream of Pain, сокращает перезарядку Blink на 1 с",
-   "en_d": "Each hero hit by Scream of Pain reduces Blink's cooldown by 1 s"
+   "ru_d": "Каждый герой, задетый Scream of Pain, сокращает перезарядку Blink на 1 с. Поглощение сокращает перезарядку Blink ещё на 1 с.",
+   "en_d": "Each hero hit by Scream of Pain reduces Blink's cooldown by 1 s. Absorbing a hit removes another second from Blink."
   },
   {
    "id": "qop_p_deafen",
@@ -142,8 +142,8 @@
    ],
    "ru": "Оглушительный звук",
    "en": "Deafening",
-   "ru_d": "Sonic Wave замедляет героев на 30% на 3 с",
-   "en_d": "Sonic Wave slows heroes by 30% for 3 s"
+   "ru_d": "Sonic Wave замедляет героев на 30% на 3 с. Гребень шире на 40 с каждой стороны.",
+   "en_d": "Sonic Wave slows heroes by 30% for 3 s. The crest extends 40 farther on each side."
   },
   {
    "id": "qop_p_encore",
@@ -159,111 +159,60 @@
    ],
    "ru": "На бис",
    "en": "Encore",
-   "ru_d": "Убийство героя Sonic Wave снимает половину ее перезарядки",
-   "en_d": "A hero kill with Sonic Wave removes half of its cooldown"
+   "ru_d": "Убийство героя Sonic Wave снимает половину ее перезарядки. Финальный удар сильнее на 15% урона волны.",
+   "en_d": "A hero kill with Sonic Wave removes half of its cooldown. The finisher adds 15% wave damage."
   },
   {
    "id": "qop_l_strike",
    "r": "legend",
    "branch": "Q",
    "ab": "queenofpain_shadow_strike",
-   "mods": "strike_damage:+80;duration_damage:+30",
-   "fx": [
-    {
-     "t": "hit",
-     "by": "ab",
-     "heroOnly": 1,
-     "splash": {
-      "radius": 300,
-      "pct": 0
-     },
-     "aw": {
-      "splash": {
-       "pct": 60
-      }
-     }
-    }
-   ],
-   "ru": "Теневой удар",
-   "en": "Shadow Blow",
-   "ru_d": "Урон Shadow Strike +80, урон яда +30",
-   "en_d": "Shadow Strike damage +80, poison damage +30",
-   "ru_aw": "Пробуждение: урон Shadow Strike задевает врагов в 300 вокруг цели (60%)",
-   "en_aw": "Awakening: Shadow Strike damage also hits enemies within 300 of the target (60%)"
+   "ru": "Живой шов",
+   "en": "Living Suture",
+   "ru_d": "После попадания основного кинжала сблизьтесь до 300, чтобы сразу нанести 2 оставшихся тика яда и исцелиться на нанесённый ими урон. Дальше 800 нить рвётся и наносит до 3 тиков без лечения. Срабатывает один раз до развеивания.",
+   "en_d": "After the primary dagger hits, close to 300 to consume up to 2 remaining poison ticks and heal for damage dealt. Beyond 800, consume up to 3 ticks without healing. Triggers once before dispel.",
+   "ru_aw": "Пробуждение: При сближении можно забрать ещё один тик.",
+   "en_aw": "Awakening: Close range consumes one extra tick.",
+   "code": true
   },
   {
    "id": "qop_l_blink",
    "r": "legend",
    "branch": "W",
    "ab": "queenofpain_blink",
-   "fx": [
-    {
-     "t": "charges",
-     "n": 1
-    },
-    {
-     "t": "buff",
-     "dur": 2.5,
-     "props": {
-      "ms": 17
-     },
-     "shield": {
-      "base": 120,
-      "dur": 2.5
-     },
-     "aw": {
-      "props": {
-       "ms": 23
-      },
-      "shield": {
-       "base": 190
-      }
-     }
-    }
-   ],
-   "ru": "Неуловимая",
-   "en": "Elusive",
-   "ru_d": "У Blink есть запасной заряд. После Blink Королева на 2,5 с получает щит на 120 и +17% скорости.",
-   "en_d": "Blink gains a spare charge. After Blink, Queen of Pain gains a 120 barrier and 17% movement speed for 2.5 s.",
-   "ru_aw": "Пробуждение: щит 190 и скорость +23%.",
-   "en_aw": "Awakening: 190 barrier and 23% movement speed."
+   "ru": "Бритвенные крылья",
+   "en": "Razor Wings",
+   "ru_d": "Blink режет врагов на пути на 100% урона атаки физическим уроном. Приземлитесь не дальше 250 за героем, чтобы его следующая обычная атака за 1,4 с промахнулась и вызвала ответ на 100% урона атаки.",
+   "en_d": "Blink cuts enemies along its path for 100% attack damage as physical damage. Land within 250 past a hero to make their next regular attack within 1.4s miss and counter for 100% attack damage.",
+   "ru_aw": "Пробуждение: Второе крыло готово при выходе в пределах 400.",
+   "en_aw": "Awakening: The second wing arms within 400.",
+   "code": true
   },
   {
    "id": "qop_l_scream",
    "r": "legend",
    "branch": "E",
    "ab": "queenofpain_scream_of_pain",
-   "mods": "damage:+100;area_of_effect:+150",
-   "awmods": "damage:+100",
-   "ru": "Крик банши",
-   "en": "Banshee Scream",
-   "ru_d": "Урон Scream of Pain +100, радиус +150",
-   "en_d": "Scream of Pain damage +100, radius +150",
-   "ru_aw": "Пробуждение: урон еще +100",
-   "en_aw": "Awakening: another +100 damage"
+   "ru": "Болевой порог",
+   "en": "Pain Threshold",
+   "ru_d": "Ручной крик задерживается на 0,45 с. Первая обычная атака вражеского героя поглощается до 25% максимального здоровья и сразу выпускает крик. Виновник в радиусе получает поглощённый урон дополнительно магией. Автокрики мгновенны.",
+   "en_d": "Manual Scream waits 0.45s. Absorb the first enemy hero attack up to 25% max health and scream immediately. The attacker takes the absorbed amount as bonus magical damage if in range. Automatic screams remain instant.",
+   "ru_aw": "Пробуждение: Предел поглощения растёт до 35% здоровья.",
+   "en_aw": "Awakening: Absorption cap rises to 35% max health.",
+   "code": true
   },
   {
    "id": "qop_l_wave",
    "r": "legend",
    "branch": "R",
    "ab": "queenofpain_sonic_wave",
-   "mods": "damage:+150;final_aoe:+150",
-   "fx": [
-    {
-     "t": "kill",
-     "by": "ab",
-     "cdpct": 0,
-     "aw": {
-      "cdpct": 100
-     }
-    }
-   ],
-   "ru": "Звуковой удар",
-   "en": "Sonic Boom",
-   "ru_d": "Урон Sonic Wave +150, ширина в конце +150",
-   "en_d": "Sonic Wave damage +150, end width +150",
-   "ru_aw": "Пробуждение: убийство Sonic Wave обновляет ее",
-   "en_aw": "Awakening: a Sonic Wave kill refreshes it"
+   "ru": "На гребне",
+   "en": "Ride the Crest",
+   "ru_d": "Летите на волне 0,95 с. Приказы движения поворачивают её суммарно до 55°. Стоп или оглушение прерывают полёт, волна идёт прямо. Центр увозит врагов до 300 и в конце наносит ещё 35% чистого урона волны. Края отбрасывают вбок.",
+   "en_d": "Ride for 0.95s. Move orders steer up to 55° in total. Stop or a stun dismounts you and the wave continues straight. The crest carries enemies up to 300 and finishes for 35% extra pure wave damage. Edges push sideways.",
+   "ru_aw": "Пробуждение: Можно повернуть на 85°.",
+   "en_aw": "Awakening: Steering budget increases to 85°.",
+   "code": true
   },
   {
    "id": "qop_m_endless",

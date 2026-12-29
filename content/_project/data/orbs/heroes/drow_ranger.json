@@ -164,111 +164,52 @@
    "r": "legend",
    "branch": "Q",
    "ab": "drow_ranger_frost_arrows",
-   "fx": [
-    {
-     "t": "hit",
-     "by": "attack",
-     "heroOnly": 1,
-     "extra": {
-      "atk": 20,
-      "type": "magic"
-     },
-     "debuff": {
-      "props": {
-       "as": -20
-      },
-      "dur": 1.5
-     },
-     "aw": {
-      "extra": {
-       "atk": 35
-      }
-     }
-    }
-   ],
-   "ru": "Буран",
-   "en": "Blizzard",
-   "ru_d": "Атаки по героям наносят еще 20% урона атаки магическим уроном и снижают скорость атаки на 20 на 1.5 с",
-   "en_d": "Attacks on heroes deal an extra 20% of attack damage as magical damage and reduce attack speed by 20 for 1.5 s",
-   "ru_aw": "Пробуждение: 35% урона атаки",
-   "en_aw": "Awakening: 35% of attack damage"
+   "ru": "Ледяные тиски",
+   "en": "Ice Vise",
+   "ru_d": "Морозная стрела создаёт за героем гребень на 3 с. Следующая толкает его на 190. Удар о гребень от стрелы или Gust наносит 240 магического урона и оглушает на 0,8 с вместо корней. Перерыв 6 с.",
+   "en_d": "Frost Arrows raises a ridge behind a hero for 3s. The next arrow pushes them 190. Hitting the ridge from this push or Gust deals 240 magic damage and stuns for 0.8s instead of rooting. 6s cooldown.",
+   "ru_aw": "Пробуждение: 360 урона.",
+   "en_aw": "Awakening: 360 damage.",
+   "code": true
   },
   {
    "id": "drow_l_tempest",
    "r": "legend",
    "branch": "W",
    "ab": "drow_ranger_wave_of_silence",
-   "mods": "silence_duration:+1",
-   "fx": [
-    {
-     "t": "blast",
-     "at": "self",
-     "delay": 0,
-     "radius": 600,
-     "dmg": 200,
-     "type": "magic",
-     "aw": {
-      "dmg": 350
-     }
-    }
-   ],
-   "ru": "Буря",
-   "en": "Tempest",
-   "ru_d": "Gust наносит 200 магического урона врагам в 600 вокруг Дровки, немота +1 с",
-   "en_d": "Gust deals 200 magical damage to enemies within 600 around Drow, silence +1 s",
-   "ru_aw": "Пробуждение: 350 урона",
-   "en_aw": "Awakening: 350 damage"
+   "ru": "Встречный шквал",
+   "en": "Headwind",
+   "ru_d": "Ручной Gust на 0,5 с блокирует первую атаку героя спереди. Ответная стрела наносит 100 плюс урон удара физическим уроном, максимум 400. В пределах 275 сразу сбивает замах и отвечает своей атакой с тем же бонусом.",
+   "en_d": "Manual Gust blocks the first frontal hero attack for 0.5s and returns its damage plus 100 as physical damage, capped at 400. Within 275 it immediately interrupts the windup and counters using your attack damage instead.",
+   "ru_aw": "Пробуждение: Предел урона 550.",
+   "en_aw": "Awakening: Damage cap raised to 550.",
+   "code": true
   },
   {
    "id": "drow_l_volley",
    "r": "legend",
    "branch": "E",
    "ab": "drow_ranger_multishot",
-   "mods": "arrow_count_per_wave:+1;arrow_damage_pct:+15",
-   "ru": "Град стрел",
-   "en": "Arrow Hail",
-   "ru_d": "Multishot получает +1 стрелу на залп и +15 п. п. урона стрел. На 5 с с начала применения Дровка получает +45 скорости атаки и +75 дальности атаки.",
-   "en_d": "Multishot gains one arrow per wave and 15 points of arrow damage. Drow gains 45 attack speed and 75 attack range for 5 s from the start of the cast.",
-   "ru_aw": "Пробуждение: +65 скорости атаки и +115 дальности.",
-   "en_aw": "Awakening: 65 attack speed and 115 attack range.",
-   "fx": [
-    {
-     "t": "buff",
-     "dur": 5,
-     "props": {
-      "as": 45,
-      "range": 75
-     },
-     "aw": {
-      "props": {
-       "as": 65,
-       "range": 115
-      }
-     }
-    }
-   ]
+   "ru": "В игольное ушко",
+   "en": "Thread the Needle",
+   "ru_d": "Залпы Multishot сужаются вдоль начальной линии прицела. В последнем три центральные стрелы могут поразить одного героя, боковые наносят половину урона.",
+   "en_d": "Multishot narrows along the initial aim. Three central arrows of the last wave can hit the same hero. Outer arrows deal half damage.",
+   "ru_aw": "Пробуждение: Последний залп наносит на 25% больше урона.",
+   "en_aw": "Awakening: The last wave deals 25% more damage.",
+   "code": true
   },
   {
    "id": "drow_l_eagle",
    "r": "legend",
    "branch": "R",
    "ab": "drow_ranger_marksmanship",
-   "mods": "chance:+10;bonus_damage:+40",
-   "awmods": "chance:+10",
-   "fx": [
-    {
-     "t": "passive",
-     "props": {
-      "agi": 15
-     }
-    }
-   ],
-   "ru": "Орлиный глаз",
-   "en": "Eagle Eye",
-   "ru_d": "Шанс Marksmanship +10%, его урон +40, +15 ловкости",
-   "en_d": "Marksmanship chance +10%, its damage +40, +15 agility",
-   "ru_aw": "Пробуждение: еще +10% шанса",
-   "en_aw": "Awakening: another +10% chance"
+   "ru": "Слепая зона",
+   "en": "Blind Spot",
+   "ru_d": "Дальняя атака по герою открывает сбоку сектор на 1,5 с. Выстрел оттуда по той же цели гарантирует активную Marksmanship и позволяет выполнить следующую атаку в движении. Новый сектор продолжает обход.",
+   "en_d": "A ranged attack on a hero opens a side arc for 1.5s. Fire from it at the same target to guarantee an enabled Marksmanship proc and take your next shot while moving. The arc advances around the target.",
+   "ru_aw": "Пробуждение: Сектор держится 2 с.",
+   "en_aw": "Awakening: The arc lasts 2s.",
+   "code": true
   },
   {
    "id": "drow_m_wavehop",

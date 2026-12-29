@@ -3,6 +3,12 @@
 /** Иконка сферы (как на карточках выбора). */
 function endIcon(parent: Panel, ic: string | undefined): Panel {
     const v = ic !== undefined ? ic : "";
+    if (v.indexOf("d:") === 0) {
+        const img = $.CreatePanel("Panel", parent, "");
+        img.style.backgroundImage = 'url("file://{images}/custom_game/duel/' + v.substring(2) + '.png")';
+        img.style.backgroundSize = "100% 100%";
+        return img;
+    }
     if (v.indexOf("a:") === 0) {
         const img = $.CreatePanel("DOTAAbilityImage", parent, "") as AbilityImage;
         img.abilityname = v.substring(2);

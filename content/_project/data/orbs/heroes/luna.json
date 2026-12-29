@@ -159,96 +159,52 @@
    "r": "legend",
    "branch": "Q",
    "ab": "luna_lucent_beam",
-   "mods": "beam_damage:+75",
-   "awmods": "stun_duration:+0.4",
-   "fx": [
-    {
-     "t": "charges",
-     "n": 1
-    }
-   ],
-   "ru": "Двойной луч",
-   "en": "Twin Beam",
-   "ru_d": "У Lucent Beam есть запасной заряд, урон +75",
-   "en_d": "Lucent Beam gets a spare charge, damage +75",
-   "ru_aw": "Пробуждение: оглушение +0.4 с",
-   "en_aw": "Awakening: stun +0.4 s"
+   "ru": "Прибитая тень",
+   "en": "Pinned Shadow",
+   "ru_d": "Lucent Beam на 3 с оставляет тень в 220 от героя к Луне. Дважды атакуйте тень, чтобы передать по 75% урона атаки физическим уроном без отскоков и вампиризма. Наступив на тень, враг гасит её.",
+   "en_d": "Lucent Beam pins a shadow 220 toward Luna for 3s. Attack it twice to transfer 75% attack damage per hit as physical damage without bounces or lifesteal. Its owner can step on it to erase it.",
+   "ru_aw": "Пробуждение: Каждый удар передаёт 100%.",
+   "en_aw": "Awakening: Each hit transfers 100%.",
+   "code": true
   },
   {
    "id": "luna_l_orbit",
    "r": "legend",
    "branch": "W",
    "ab": "luna_lunar_orbit",
-   "mods": "rotating_glaives:+2;rotating_glaives_collision_damage:+20",
-   "awmods": "rotating_glaives_speed:+40",
-   "ru": "Лунный вихрь",
-   "en": "Moon Whirl",
-   "ru_d": "Lunar Orbit: +2 глефы, урон касания +20",
-   "en_d": "Lunar Orbit: +2 glaives, collision damage +20",
-   "ru_aw": "Пробуждение: скорость вращения глеф +40",
-   "en_aw": "Awakening: glaive rotation speed +40"
+   "ru": "Циркулярная пила",
+   "en": "Circular Saw",
+   "ru_d": "После касания Lunar Orbit удерживайте героя в пределах 100 от радиуса орбиты. Ещё три касания снимают 6 брони на 4 с и наносят 175% урона атаки физическим уроном. Выход на 0,4 с сбрасывает счёт. Один раз за применение.",
+   "en_d": "After Lunar Orbit hits a hero, keep them within 100 of the orbit radius. Three more contacts strip 6 armor for 4s and deal 175% attack damage as physical damage. Leaving for 0.4s resets progress. Once per cast.",
+   "ru_aw": "Пробуждение: 250% урона атаки.",
+   "en_aw": "Awakening: 250% attack damage.",
+   "code": true
   },
   {
    "id": "luna_l_glaive",
    "r": "legend",
    "branch": "E",
    "ab": "luna_moon_glaive",
-   "mods": "bounces:+1",
-   "awmods": "range:+100",
-   "ru": "Лунный клинок",
-   "en": "Moon Blade",
-   "ru_d": "У глеф один дополнительный отскок. Каждый третий удар по одному герою наносит 42% силы атаки дополнительным физическим уроном и лечит на 25% нанесённого основной атакой урона.",
-   "en_d": "Glaives gain one bounce. Every third attack against the same hero adds 42% of attack damage as physical damage and heals for 25% of the primary hit.",
-   "ru_aw": "Пробуждение: 62% доп. урона, 35% лечения, +100 дальности отскока.",
-   "en_aw": "Awakening: 62% bonus damage, 35% healing and 100 bounce range.",
-   "fx": [
-    {
-     "t": "hit",
-     "by": "attack",
-     "heroOnly": 1,
-     "icd": 1.25,
-     "every": 3,
-     "extra": {
-      "atk": 42,
-      "type": "phys"
-     },
-     "heal": 25,
-     "aw": {
-      "extra": {
-       "atk": 62
-      },
-      "heal": 35
-     }
-    }
-   ]
+   "ru": "Лунное поло",
+   "en": "Moon Polo",
+   "ru_d": "Если глефе некуда отскочить от героя, на ходу пройдите через метку за 0,45 с после прилёта. Три возврата наносят 60/100/140% урона атаки. Цель должна быть видна в пределах дальности атаки +150.",
+   "en_d": "When a hero hit has no bounce target, run through the mark within 0.45s of arrival. Three returns deal 60/100/140% attack damage. The target must be visible within attack range +150.",
+   "ru_aw": "Пробуждение: На ловлю даётся 0,65 с.",
+   "en_aw": "Awakening: Catch window extended to 0.65s.",
+   "code": true
   },
   {
    "id": "luna_l_moonhunt",
    "r": "legend",
    "branch": "R",
    "ab": "luna_eclipse",
-   "ru": "Лунная охота",
-   "en": "Moon Hunt",
-   "ru_d": "После Eclipse на 8 с: +70 скорости атаки и +150 дальности атаки",
-   "en_d": "After Eclipse: +70 attack speed and +150 attack range for 8 s",
-   "ru_aw": "Пробуждение: +100 скорости и +200 дальности атаки",
-   "en_aw": "Awakening: +100 attack speed and +200 attack range",
-   "fx": [
-    {
-     "t": "buff",
-     "dur": 8,
-     "props": {
-      "as": 70,
-      "range": 150
-     },
-     "aw": {
-      "props": {
-       "as": 100,
-       "range": 200
-      }
-     }
-    }
-   ]
+   "ru": "Обратная сторона",
+   "en": "Far Side",
+   "ru_d": "При движении в области Eclipse между лучами вы невидимы и оставляете на прежнем курсе призрак. Первая атака из тени возвращает видимость до следующего луча. Призрак прыгает на героя и наносит 100% урона атаки раз в 1,5 с.",
+   "en_d": "Moving inside Eclipse between beams makes you invisible and leaves a ghost on your old course. Your first attack reveals you until the next beam. The ghost leaps at the hero for 100% attack damage once every 1.5s.",
+   "ru_aw": "Пробуждение: Призрак наносит 150% урона атаки.",
+   "en_aw": "Awakening: The ghost deals 150% attack damage.",
+   "code": true
   },
   {
    "id": "luna_m_autobeam",

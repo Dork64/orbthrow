@@ -17,8 +17,8 @@
    ],
    "ru": "Остаточный образ",
    "en": "Afterimage",
-   "ru_d": "После Time Walk +60 скорости атаки на 3 с",
-   "en_d": "After Time Walk: +60 attack speed for 3 s"
+   "ru_d": "После Time Walk +60 скорости атаки на 3 с. Заряд раны держится ещё 1 с.",
+   "en_d": "After Time Walk: +60 attack speed for 3 s. Wound charge lasts 1s longer."
   },
   {
    "id": "void_p_shatter",
@@ -44,8 +44,8 @@
    ],
    "ru": "Удар временем",
    "en": "Time Shatter",
-   "ru_d": "В конце Time Walk волна: 150 урона и −30% скорости врагам рядом на 2 с",
-   "en_d": "Time Walk ends with a shockwave: 150 damage and −30% movement speed to nearby enemies for 2 s"
+   "ru_d": "В конце Time Walk волна: 150 урона и −30% скорости врагам рядом на 2 с. Рана добавляет ещё 50 физического урона.",
+   "en_d": "Time Walk ends with a shockwave: 150 damage and −30% movement speed to nearby enemies for 2 s. Wound adds 50 physical damage."
   },
   {
    "id": "void_p_stagnation",
@@ -67,8 +67,8 @@
    ],
    "ru": "Застой",
    "en": "Stagnation",
-   "ru_d": "Враги под Time Dilation получают на 40% меньше лечения",
-   "en_d": "Enemies under Time Dilation receive 40% less healing"
+   "ru_d": "Враги под Time Dilation получают на 40% меньше лечения. Ответ наносит ещё 40 физического урона.",
+   "en_d": "Enemies under Time Dilation receive 40% less healing. Retaliation adds 40 physical damage."
   },
   {
    "id": "void_p_timeguard",
@@ -87,8 +87,8 @@
    ],
    "ru": "Хрономант",
    "en": "Chronomancer",
-   "ru_d": "После Time Dilation на 5 с: +175 дальности способностей и +12% сопротивления магии",
-   "en_d": "After Time Dilation: +175 cast range and +12% magic resistance for 5 s"
+   "ru_d": "После Time Dilation на 5 с: +175 дальности способностей и +12% сопротивления магии. Дальность ответа увеличена на 150.",
+   "en_d": "After Time Dilation: +175 cast range and +12% magic resistance for 5 s. Retaliation gains 150 range."
   },
   {
    "id": "void_p_frozen",
@@ -104,8 +104,8 @@
    ],
    "ru": "Бить замершего",
    "en": "Strike the Frozen",
-   "ru_d": "+20% урона по оглушенным врагам",
-   "en_d": "+20% damage against stunned enemies"
+   "ru_d": "+20% урона по оглушенным врагам. Замедление будущего длится ещё 0,15 с.",
+   "en_d": "+20% damage against stunned enemies. Future slow lasts 0.15s longer."
   },
   {
    "id": "void_p_fifth",
@@ -126,8 +126,8 @@
    ],
    "ru": "Пятая секунда",
    "en": "Fifth Second",
-   "ru_d": "Каждая 5-я атака по одному герою наносит еще 60% урона атаки",
-   "en_d": "Every 5th attack on the same hero deals an extra 60% of attack damage"
+   "ru_d": "Каждая 5-я атака по одному герою наносит еще 60% урона атаки. Опережающий удар наносит ещё 25% урона атаки.",
+   "en_d": "Every 5th attack on the same hero deals an extra 60% of attack damage. Future Strike adds 25% attack damage."
   },
   {
    "id": "void_p_feast",
@@ -145,8 +145,8 @@
    ],
    "ru": "Пир во времени",
    "en": "Feast in Time",
-   "ru_d": "Во время Chronosphere Войд получает 30% вампиризма",
-   "en_d": "During Chronosphere Void gets 30% lifesteal"
+   "ru_d": "Во время Chronosphere Войд получает 30% вампиризма. Лечение на 15% фактического урона слепков.",
+   "en_d": "During Chronosphere Void gets 30% lifesteal. Heal for 15% of actual imprint damage."
   },
   {
    "id": "void_p_chronokill",
@@ -163,8 +163,8 @@
    ],
    "ru": "Петля",
    "en": "The Loop",
-   "ru_d": "Каждое убийство героя в Chronosphere сокращает ее перезарядку на 30%",
-   "en_d": "Every hero kill inside Chronosphere cuts its cooldown by 30%"
+   "ru_d": "Каждое убийство героя в Chronosphere сокращает ее перезарядку на 30%. Линии слепков шире на 35 с каждой стороны.",
+   "en_d": "Every hero kill inside Chronosphere cuts its cooldown by 30%. Imprint paths extend 35 farther on both sides."
   },
   {
    "id": "void_m_twin",
@@ -261,97 +261,52 @@
    "r": "legend",
    "branch": "Q",
    "ab": "faceless_void_time_walk",
-   "mods": "range:+200",
-   "fx": [
-    {
-     "t": "charges",
-     "n": 1,
-     "aw": {
-      "n": 2
-     }
-    }
-   ],
-   "ru": "Шаги во времени",
-   "en": "Steps in Time",
-   "ru_d": "У Time Walk есть запасной заряд, дальность +200",
-   "en_d": "Time Walk gets a spare charge, range +200",
-   "ru_aw": "Пробуждение: 2 запасных заряда",
-   "en_aw": "Awakening: 2 spare charges"
+   "ru": "Вчерашняя рана",
+   "en": "Yesterday’s Wound",
+   "ru_d": "После Time Walk следующая обычная атака по герою за 3 с дополнительно наносит физический урон в размере 50% атаки и 75% восстановленного прыжком урона героев. Бонус от лечения ограничен 20% максимального здоровья.",
+   "en_d": "After Time Walk, your next regular hit on a hero within 3s deals extra physical damage equal to 50% attack damage plus 75% of hero damage actually healed, capped at 20% max health for the healing component.",
+   "ru_aw": "Пробуждение: Возвращает 100% вместо 75% в пределах того же лимита.",
+   "en_aw": "Awakening: Returns 100% instead of 75% within the same cap.",
+   "code": true
   },
   {
    "id": "void_l_dilation",
    "r": "legend",
    "branch": "W",
    "ab": "faceless_void_time_dilation",
-   "mods": "radius:+150;duration:+1",
-   "ru": "Остановка мира",
-   "en": "World Stop",
-   "ru_d": "Time Dilation: радиус +150, длительность +1 с. На месте применения остаётся зона в 425 на 3 с: первый тик наносит 115 магического урона, зона замедляет на 20%, даже если у цели нет КД.",
-   "en_d": "Time Dilation gains 150 radius and 1 s duration. The cast leaves a 425-radius zone for 3 s: first contact deals 115 magic damage and the zone slows by 20% even if the target has no cooldowns.",
-   "ru_aw": "Пробуждение: первый тик наносит 175 урона.",
-   "en_aw": "Awakening: 175 first-tick damage.",
-   "fx": [
-    {
-     "t": "zone",
-     "at": "self",
-     "radius": 425,
-     "dur": 3,
-     "every": 1,
-     "dmg": 0,
-     "entryDmg": 115,
-     "debuff": {
-      "dur": 1.2,
-      "props": {
-       "ms": -20
-      }
-     },
-     "aw": {
-      "entryDmg": 175
-     }
-    }
-   ]
+   "ru": "Налог на время",
+   "en": "Time Tax",
+   "ru_d": "На 4 с помечает героев в радиусе Time Dilation даже без перезарядок. Раз в секунду за обычную атаку видимый враг в пределах 850 получает 100% урона атаки без эффектов. Первая обычная способность каждого отмеченного врага обновляет Time Walk. Предметы и переключения не учитываются.",
+   "en_d": "For 4s mark heroes in Time Dilation even without cooldowns. Once per second per visible enemy within 850, retaliate against a regular attack for 100% attack damage without procs. Each enemy’s first basic spell refreshes Time Walk. Items and toggles excluded.",
+   "ru_aw": "Пробуждение: Метки держатся ещё 1 с.",
+   "en_aw": "Awakening: Marks last 1s longer.",
+   "code": true
   },
   {
    "id": "void_l_lock",
    "r": "legend",
    "branch": "E",
    "ab": "faceless_void_time_lock",
-   "mods": "chance_pct:+10;bonus_damage:+20",
-   "awmods": "duration:+0.3",
-   "ru": "Застывшее мгновение",
-   "en": "Frozen Moment",
-   "ru_d": "Time Lock: шанс +10%, урон +20",
-   "en_d": "Time Lock: +10% chance, +20 damage",
-   "ru_aw": "Пробуждение: оглушение +0.3 с",
-   "en_aw": "Awakening: stun +0.3 s"
+   "ru": "Удар из будущего",
+   "en": "Future Strike",
+   "ru_d": "Раз в 5 с начало обычного замаха по герою в радиусе атаки наносит 75% урона атаки и замедляет на 70% на 0,35 с. Попадание этой же атакой гарантирует один Time Lock. Отмена сохраняет только первый удар.",
+   "en_d": "Every 5s a regular attack windup against a hero in reach deals 75% attack damage and slows by 70% for 0.35s. Landing that attack guarantees one Time Lock. Cancelling leaves only the first hit.",
+   "ru_aw": "Пробуждение: Перезарядка сокращается до 4 с.",
+   "en_aw": "Awakening: Cooldown drops to 4s.",
+   "code": true
   },
   {
    "id": "void_l_chrono",
    "r": "legend",
    "branch": "R",
    "ab": "faceless_void_chronosphere",
-   "fx": [
-    {
-     "t": "buff",
-     "dur": "duration",
-     "props": {
-      "as": 75,
-      "dmg": 14
-     },
-     "aw": {
-      "props": {
-       "as": 105,
-       "dmg": 22
-      }
-     }
-    }
-   ],
-   "ru": "Хозяин времени",
-   "en": "Master of Time",
-   "ru_d": "Во время Chronosphere +75 скорости атаки и +14% урона.",
-   "en_d": "During Chronosphere, gain 75 attack speed and 14% damage.",
-   "ru_aw": "Пробуждение: +105 скорости атаки и +22% урона.",
-   "en_aw": "Awakening: 105 attack speed and 22% damage."
+   "ru": "Разбитые часы",
+   "en": "Shattered Clock",
+   "ru_d": "Внутри своей Chronosphere достаёте всю сферу. Первый удар по герою из каждой четверти ставит слепок. Через 0,55 с после разморозки слепки бьют по линиям к последним позициям целей на 100% урона атаки, повторно по той же цели на 40%, без оглушения.",
+   "en_d": "Inside your Chronosphere reach the whole sphere. The first hero hit from each quadrant leaves an imprint. 0.55s after thaw, imprints dash to the last target positions for 100% attack damage, reduced to 40% on repeated hits. No stun.",
+   "ru_aw": "Пробуждение: Повторные попадания наносят 65%.",
+   "en_aw": "Awakening: Repeat hits deal 65%.",
+   "code": true
   }
  ]
 }

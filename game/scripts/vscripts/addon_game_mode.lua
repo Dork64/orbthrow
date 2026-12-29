@@ -21,13 +21,19 @@ Precache = function(context)
         PrecacheResource("model", m, context)
     end
     PrecacheResource("soundfile", "soundevents/game_sounds_overthrow.vsndevts", context)
+    PrecacheResource("soundfile", "soundevents/orbthrow_duel.vsndevts", context)
     for ____, h in ipairs({
         "ogre_magi",
         "zuus",
         "weaver",
         "vengefulspirit",
         "techies",
-        "pudge"
+        "pudge",
+        "queenofpain",
+        "faceless_void",
+        "bloodseeker",
+        "drowranger",
+        "luna"
     }) do
         PrecacheResource("soundfile", ("soundevents/game_sounds_heroes/game_sounds_" .. h) .. ".vsndevts", context)
     end
