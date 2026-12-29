@@ -575,7 +575,7 @@ function VoidLegends.prototype.clearSphere(self, s)
 end
 function VoidLegends.prototype.OnIntervalThink(self)
     local t = now()
-    while #self.wounds and self.wounds[1].at < t - 5 do
+    while #self.wounds > 0 and self.wounds[1].at < t - 5 do
         table.remove(self.wounds, 1)
     end
     if self.charge and self.charge["end"] < t then

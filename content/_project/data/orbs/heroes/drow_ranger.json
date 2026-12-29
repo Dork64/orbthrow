@@ -20,8 +20,8 @@
    "mods": "damage:+12",
    "ru": "Широкий гребень",
    "en": "Wide Ridge",
-   "ru_d": "Frost Arrows наносит ещё 12 урона. С легендаркой зона столкновения с гребнем расширяется с 260 до 360 в ширину и с 80 до 110 в глубину.",
-   "en_d": "Frost Arrows deals 12 extra damage. With the legend, the ridge collision area grows from 260 to 360 wide and from 80 to 110 deep."
+   "ru_d": "Frost Arrows наносит ещё 12 урона. С легендаркой зона столкновения растёт с 260 × 80 до 360 × 110, а предел толчка к гребню — с 330 до 430.",
+   "en_d": "Frost Arrows deals 12 extra damage. With the legend, the ridge collision area grows from 260 × 80 to 360 × 110 and the push toward it can reach 430 instead of 330."
   },
   {
    "id": "drow_p_silent",
@@ -103,8 +103,8 @@
    "ab": "drow_ranger_frost_arrows",
    "ru": "Ледяные тиски",
    "en": "Ice Vise",
-   "ru_d": "Морозная стрела создаёт за героем гребень на 3 с. Следующая толкает его на 190. Удар о гребень от стрелы или Gust наносит 240 магического урона и оглушает на 0,8 с. Перерыв 6 с.",
-   "en_d": "Frost Arrows raises a ridge behind a hero for 3s. The next arrow pushes them 190. Hitting the ridge from this push or Gust deals 240 magic damage and stuns for 0.8s. 6s cooldown.",
+   "ru_d": "Морозная стрела создаёт за героем гребень на 3 с. Следующая толкает на 190 по направлению выстрела. Если цель остаётся в створе и стрела направлена в гребень, толчок продлевается до него, максимум до 330. Удар о гребень от стрелы или Gust наносит 240 магического урона и оглушает на 0,8 с. Перерыв 6 с.",
+   "en_d": "Frost Arrows raises a ridge behind a hero for 3s. The next arrow pushes them 190 along its path. If the target stays within the ridge width and the shot lines up, the push extends to the ridge, up to 330. Hitting the ridge from this push or Gust deals 240 magic damage and stuns for 0.8s. 6s cooldown.",
    "ru_aw": "Пробуждение: 360 урона.",
    "en_aw": "Awakening: 360 damage.",
    "code": true

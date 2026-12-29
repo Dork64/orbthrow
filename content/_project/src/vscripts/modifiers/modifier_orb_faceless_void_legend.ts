@@ -250,7 +250,7 @@ export class VoidLegends extends ModBase {
     }
     OnIntervalThink(){
         const t=now();
-        while(this.wounds.length&&this.wounds[0].at<t-5)this.wounds.shift();
+        while(this.wounds.length>0&&this.wounds[0].at<t-5)this.wounds.shift();
         if(this.charge&&this.charge.end<t)this.charge=undefined;
         for(const [u,m] of this.marks){
             if(t>=m.end||!live(u)){stop(m.fx);this.marks.delete(u);}

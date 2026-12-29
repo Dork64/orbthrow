@@ -76,6 +76,24 @@ end
 local function dot(a, b)
     return a.x * b.x + a.y * b.y
 end
+local function ridgePush(p, shot, point, normal, wide)
+    local forward = dot(shot, normal)
+    if forward <= 0.001 then
+        return 190
+    end
+    local offset = Vector(p.x - point.x, p.y - point.y, 0)
+    local travel = -dot(offset, normal) / forward
+    if travel <= 190 then
+        return 190
+    end
+    local side = turn(normal, math.pi / 2)
+    local start = dot(offset, side)
+    local half = wide and 180 or 130
+    if math.abs(start) > half or math.abs(start + travel * dot(shot, side)) > half then
+        return 190
+    end
+    return math.min(travel, wide and 430 or 330)
+end
 local function nearby(h, p, r, creeps)
     if creeps == nil then
         creeps = false
@@ -233,7 +251,7 @@ function DrowLegends.prototype.OnAbilityExecuted(self, e)
                         u:GetAbsOrigin()
                     )
                 ) < 0 then
-                    goto __continue41
+                    goto __continue45
                 end
                 if u:IsAttacking() then
                     u:Interrupt()
@@ -244,7 +262,7 @@ function DrowLegends.prototype.OnAbilityExecuted(self, e)
                 )
                 break
             end
-            ::__continue41::
+            ::__continue45::
         end
     elseif self:owned(fan) then
         local total = math.max(
@@ -446,16 +464,27 @@ function DrowLegends.prototype.OnAttackLanded(self, e)
     elseif r and r.unit == u and not r.attempt and now() < r["until"] then
         r.attempt = now() + 0.3
         local center = move(p, axis, -100)
-        u:AddNewModifier(h, q, "modifier_knockback", {
-            center_x = center.x,
-            center_y = center.y,
-            center_z = center.z,
-            knockback_distance = 190,
-            knockback_height = 0,
-            duration = 0.22,
-            knockback_duration = 0.22,
-            should_stun = 0
-        })
+        u:AddNewModifier(
+            h,
+            q,
+            "modifier_knockback",
+            {
+                center_x = center.x,
+                center_y = center.y,
+                center_z = center.z,
+                knockback_distance = ridgePush(
+                    p,
+                    axis,
+                    r.point,
+                    r.axis,
+                    self:owned("drow_p_chill")
+                ),
+                knockback_height = 0,
+                duration = 0.22,
+                knockback_duration = 0.22,
+                should_stun = 0
+            }
+        )
     end
 end
 function DrowLegends.prototype.volley(self, h, t)
@@ -494,6 +523,7 @@ function DrowLegends.prototype.volley(self, h, t)
         arrows = arrows,
         start = t,
         hits = __TS__New(Set),
+        heroArrows = last and __TS__New(Map) or nil,
         range = skill:GetLevelSpecialValueNoOverride(
             "arrow_range_base",
             skill:GetLevel() - 1
@@ -530,22 +560,38 @@ function DrowLegends.prototype.fly(self, h, w, t)
             ParticleManager:SetParticleControl(w.arrows[i + 1], 0, point)
             for ____, u in ipairs(units) do
                 do
-                    if w.hits:has(u) or distance(
+                    if distance(
                         point,
                         u:GetAbsOrigin()
                     ) > w.width then
-                        goto __continue79
+                        goto __continue83
                     end
                     local amount = not w.last and 1 or (central and 1 or 0.5)
-                    damage:set(
-                        u,
-                        w.last and u:IsRealHero() and (damage:get(u) or 0) + amount or math.max(
-                            damage:get(u) or 0,
-                            amount
+                    if w.heroArrows and u:IsRealHero() then
+                        local seen = w.heroArrows:get(u)
+                        if not seen then
+                            seen = __TS__New(Set)
+                            w.heroArrows:set(u, seen)
+                        end
+                        if seen:has(i) then
+                            goto __continue83
+                        end
+                        seen:add(i)
+                        damage:set(
+                            u,
+                            (damage:get(u) or 0) + amount
                         )
-                    )
+                    elseif not w.hits:has(u) then
+                        damage:set(
+                            u,
+                            math.max(
+                                damage:get(u) or 0,
+                                amount
+                            )
+                        )
+                    end
                 end
-                ::__continue79::
+                ::__continue83::
             end
             i = i + 1
         end
@@ -553,15 +599,17 @@ function DrowLegends.prototype.fly(self, h, w, t)
     for ____, ____value in __TS__Iterator(damage) do
         local u = ____value[1]
         local mult = ____value[2]
-        w.hits:add(u)
-        local q = h:FindAbilityByName(Q)
-        if q and q:GetLevel() > 0 and not u:IsDebuffImmune() then
-            u:AddNewModifier(
-                h,
-                q,
-                "modifier_orb_drow_fan_slow",
-                {duration = q:GetSpecialValueFor("AbilityDuration") * (1 - u:GetStatusResistance())}
-            )
+        if not w.hits:has(u) then
+            w.hits:add(u)
+            local q = h:FindAbilityByName(Q)
+            if q and q:GetLevel() > 0 and not u:IsDebuffImmune() then
+                u:AddNewModifier(
+                    h,
+                    q,
+                    "modifier_orb_drow_fan_slow",
+                    {duration = q:GetSpecialValueFor("AbilityDuration") * (1 - u:GetStatusResistance())}
+                )
+            end
         end
         ApplyDamage({
             attacker = h,

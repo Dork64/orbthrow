@@ -35,6 +35,17 @@ const Q="drow_ranger_frost_arrows", W="drow_ranger_wave_of_silence", E="drow_ran
 const ice="drow_l_blizzard", shield="drow_l_tempest", fan="drow_l_volley", sight="drow_l_eagle";
 function turn(v:Vector,a:number){return Vector(v.x*Math.cos(a)-v.y*Math.sin(a),v.x*Math.sin(a)+v.y*Math.cos(a),0);}
 function dot(a:Vector,b:Vector){return a.x*b.x+a.y*b.y;}
+function ridgePush(p:Vector,shot:Vector,point:Vector,normal:Vector,wide:boolean){
+    const forward=dot(shot,normal);
+    if(forward<=0.001)return 190;
+    // Intersect the shot ray with the original ridge plane without steering the victim.
+    const offset=Vector(p.x-point.x,p.y-point.y,0);
+    const travel=-dot(offset,normal)/forward;
+    if(travel<=190)return 190;
+    const side=turn(normal,Math.PI/2),start=dot(offset,side),half=wide?180:130;
+    if(Math.abs(start)>half||Math.abs(start+travel*dot(shot,side))>half)return 190;
+    return Math.min(travel,wide?430:330);
+}
 function nearby(h:CDOTA_BaseNPC,p:Vector,r:number,creeps=false){
     return FindUnitsInRadius(h.GetTeamNumber(),p,undefined,r,UnitTargetTeam.ENEMY,
         creeps?UnitTargetType.HERO+UnitTargetType.BASIC:UnitTargetType.HERO,UnitTargetFlags.MAGIC_IMMUNE_ENEMIES,FindOrder.CLOSEST,false);
@@ -47,6 +58,7 @@ class FanSlow extends ModBase {
 interface Wave {
     origin:Vector; axis:Vector; last:boolean; count:number; angle:number; range:number; width:number;
     speed:number; start:number; damage:number; skill:CDOTABaseAbility; hits:Set<CDOTA_BaseNPC>; arrows:ParticleID[];
+    heroArrows?:Map<CDOTA_BaseNPC,Set<number>>;
 }
 export class DrowLegends extends ModBase {
     IsHidden(){return true;}
@@ -184,7 +196,8 @@ export class DrowLegends extends ModBase {
             r.attempt=now()+0.3;
             const center=move(p,axis,-100);
             u.AddNewModifier(h,q,"modifier_knockback",{center_x:center.x,center_y:center.y,center_z:center.z,
-                knockback_distance:190,knockback_height:0,duration:0.22,knockback_duration:0.22,should_stun:0});
+                knockback_distance:ridgePush(p,axis,r.point,r.axis,this.owned("drow_p_chill")),
+                knockback_height:0,duration:0.22,knockback_duration:0.22,should_stun:0});
         }
     }
     private volley(h:CDOTA_BaseNPC,t:number){
@@ -198,6 +211,7 @@ export class DrowLegends extends ModBase {
         const arrows:ParticleID[]=[];
         for(let i=0;i<count;i++)arrows.push(mark(origin,17));
         this.waves.push({origin,axis:c.axis,last,count,angle,skill,arrows,start:t,hits:new Set(),
+            heroArrows:last?new Map<CDOTA_BaseNPC,Set<number>>():undefined,
             range:skill.GetLevelSpecialValueNoOverride("arrow_range_base",skill.GetLevel()-1)+
                 h.Script_GetAttackRange()*skill.GetLevelSpecialValueNoOverride("arrow_range_multiplier",skill.GetLevel()-1),
             speed:skill.GetSpecialValueFor("arrow_speed")+(last&&this.owned("drow_p_hunter")?150:0),
@@ -219,16 +233,27 @@ export class DrowLegends extends ModBase {
             const point=move(w.origin,turn(w.axis,angle),length);
             ParticleManager.SetParticleControl(w.arrows[i],0,point);
             for(const u of units){
-                if(w.hits.has(u)||distance(point,u.GetAbsOrigin())>w.width)continue;
+                if(distance(point,u.GetAbsOrigin())>w.width)continue;
                 const amount=!w.last?1:central?1:0.5;
-                damage.set(u,w.last&&u.IsRealHero()?(damage.get(u)??0)+amount:Math.max(damage.get(u)??0,amount));
+                if(w.heroArrows&&u.IsRealHero()){
+                    // Adjacent arrows can enter the same hero's hit radius on different ticks.
+                    let seen=w.heroArrows.get(u);
+                    if(!seen){seen=new Set<number>();w.heroArrows.set(u,seen);}
+                    if(seen.has(i))continue;
+                    seen.add(i);
+                    damage.set(u,(damage.get(u)??0)+amount);
+                }else if(!w.hits.has(u)){
+                    damage.set(u,Math.max(damage.get(u)??0,amount));
+                }
             }
         }
         for(const [u,mult] of damage){
-            w.hits.add(u);
-            const q=h.FindAbilityByName(Q);
-            if(q&&q.GetLevel()>0&&!u.IsDebuffImmune())
-                u.AddNewModifier(h,q,"modifier_orb_drow_fan_slow",{duration:q.GetSpecialValueFor("AbilityDuration")*(1-u.GetStatusResistance())});
+            if(!w.hits.has(u)){
+                w.hits.add(u);
+                const q=h.FindAbilityByName(Q);
+                if(q&&q.GetLevel()>0&&!u.IsDebuffImmune())
+                    u.AddNewModifier(h,q,"modifier_orb_drow_fan_slow",{duration:q.GetSpecialValueFor("AbilityDuration")*(1-u.GetStatusResistance())});
+            }
             ApplyDamage({attacker:h,victim:u,ability:w.skill,damage_type:DamageTypes.PHYSICAL,
                 damage:w.damage*mult*(w.last&&this.awake()?1.25:1)});
         }

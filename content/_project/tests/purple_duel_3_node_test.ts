@@ -72,6 +72,41 @@ function pair(isLuna:boolean,branch:string){
     return f;
 }
 describe("Дуэльные фиолетовые",()=>{
+    it.each([
+        {advance:0,wide:false,push:190,hit:true},
+        {advance:170,wide:false,push:330,hit:true},
+        {advance:237,wide:false,push:330,hit:false},
+        {advance:237,wide:true,push:397,hit:true},
+        {advance:284,wide:true,push:430,hit:true},
+        {advance:340,wide:true,push:430,hit:false},
+    ])("Q сближение $advance, широкий гребень $wide, толчок $push",({advance,wide,push,hit})=>{
+        const {m,u,attack,tick}=fixture(false,"Q");
+        if(wide)stats.code.drow_p_chill=1;
+        m.OnAttack(attack);m.OnAttackLanded(attack);
+        u.pos=p(600-advance);
+        const second={...attack,record:2};
+        m.OnAttack(second);m.OnAttackLanded(second);
+        const kb=u.AddNewModifier.mock.calls[0][3];
+        expect(kb.knockback_distance).toBeCloseTo(push);
+        u.pos=p(u.pos.x+kb.knockback_distance);tick(10.22);
+        expect(damage).toHaveBeenCalledTimes(hit?1:0);
+    });
+    it.each([80,100,200])("Q сохраняет направление выстрела при боковом смещении %i",y=>{
+        const {m,u,attack,tick}=fixture(false,"Q");
+        stats.code.drow_p_chill=1;
+        m.OnAttack(attack);m.OnAttackLanded(attack);
+        u.pos=p(363,y);
+        const second={...attack,record:2};
+        m.OnAttack(second);m.OnAttackLanded(second);
+        const kb=u.AddNewModifier.mock.calls[0][3],len=Math.hypot(363,y);
+        // At x=760 the ray reaches y=167, 209 or 419. Only the first lies inside ±180.
+        expect(kb.knockback_distance).toBeCloseTo(y===80?397*len/363:190);
+        expect(kb.center_x).toBeCloseTo(363-100*363/len);
+        expect(kb.center_y).toBeCloseTo(y-100*y/len);
+        const scale=1+kb.knockback_distance/len;
+        u.pos=p(363*scale,y*scale);tick(10.22);
+        expect(damage).toHaveBeenCalledTimes(y===80?1:0);
+    });
     it.each([false,true])("Q гребень с расширенной зоной и без корней, хватка %s",grip=>{
         const {m,u,attack,tick}=pair(false,"Q");
         if(!grip)delete stats.code.drow_p_grip;
@@ -86,6 +121,24 @@ describe("Дуэльные фиолетовые",()=>{
         cast("W");tick(10.6);
         expect(m.GetModifierTotal_ConstantBlock({attacker:u,damage:650,damage_category:1})).toBe(650);
         expect(m.counter.damage).toBe(450);
+    });
+    it("E последний залп считает каждую стрелу один раз даже в разных кадрах",()=>{
+        const {m,h,u,cast}=fixture(false,"E");
+        h.IsChanneling=()=>true;
+        cast("E");
+        for(let i=0;i<3;i++)m.volley(h,m.cast.at);
+        const w=m.waves[2];
+        const advance=(length:number)=>m.fly(h,w,w.start+length/w.speed);
+        // Target at 600. Only the straight arrow reaches it at 510.5, then both neighbors join.
+        advance(510.5);
+        expect(damage.mock.calls.map(c=>c[0].damage)).toEqual([100]);
+        advance(549.5);
+        expect(damage.mock.calls.map(c=>c[0].damage)).toEqual([100,200]);
+        u.pos=p(600,-30);
+        advance(588.5);
+        advance(627.5);
+        expect(damage.mock.calls.map(c=>c[0].damage)).toEqual([100,200,50]);
+        expect(u.AddNewModifier).toHaveBeenCalledTimes(1);
     });
     it("E при движении последний залп шире и быстрее предыдущего",()=>{
         const {m,h,cast,skills}=pair(false,"E");
