@@ -202,9 +202,19 @@ export class DrowLegends extends ModBase {
     }
     private volley(h:CDOTA_BaseNPC,t:number){
         const c=this.cast;
-        if(!c||t<c.at)return;
+        if(!c||(c.next===0&&t<c.at))return;
         // Moving Multishot uses its own modifier even when IsChanneling() is false.
-        if(!h.HasModifier("modifier_drow_ranger_multishot")&&(!h.IsChanneling()||h.GetCurrentActiveAbility()!==c.skill)){this.cast=undefined;return;}
+        const active=h.HasModifier("modifier_drow_ranger_multishot");
+        if(!active&&(!h.IsChanneling()||h.GetCurrentActiveAbility()!==c.skill)){this.cast=undefined;return;}
+        if(t<c.at)return;
+        if(c.next===0&&active){
+            // The moving modifier can end before the KV channel time. Reserve three think ticks.
+            const remaining=h.FindModifierByName?.("modifier_drow_ranger_multishot")?.GetRemainingTime();
+            if(remaining!==undefined&&remaining>0){
+                c.at=t;
+                c.interval=Math.max(0.03,(remaining-0.09)/(c.total-1));
+            }
+        }
         const skill=c.skill,origin=h.GetAbsOrigin(),last=c.next===c.total-1;
         const angle=skill.GetSpecialValueFor("arrow_angle")*Math.PI/180*(1-0.64*c.next/(c.total-1));
         const count=Math.max(3,skill.GetSpecialValueFor("arrow_count_per_wave"));

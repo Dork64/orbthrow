@@ -489,12 +489,27 @@ function DrowLegends.prototype.OnAttackLanded(self, e)
 end
 function DrowLegends.prototype.volley(self, h, t)
     local c = self.cast
-    if not c or t < c.at then
+    if not c or c.next == 0 and t < c.at then
         return
     end
-    if not h:HasModifier("modifier_drow_ranger_multishot") and (not h:IsChanneling() or h:GetCurrentActiveAbility() ~= c.skill) then
+    local active = h:HasModifier("modifier_drow_ranger_multishot")
+    if not active and (not h:IsChanneling() or h:GetCurrentActiveAbility() ~= c.skill) then
         self.cast = nil
         return
+    end
+    if t < c.at then
+        return
+    end
+    if c.next == 0 and active then
+        local ____this_16
+        ____this_16 = h
+        local ____opt_15 = ____this_16.FindModifierByName
+        local ____opt_13 = ____opt_15 and ____opt_15(____this_16, "modifier_drow_ranger_multishot")
+        local remaining = ____opt_13 and ____opt_13:GetRemainingTime()
+        if remaining ~= nil and remaining > 0 then
+            c.at = t
+            c.interval = math.max(0.03, (remaining - 0.09) / (c.total - 1))
+        end
     end
     local skill = c.skill
     local origin = h:GetAbsOrigin()
@@ -512,8 +527,8 @@ function DrowLegends.prototype.volley(self, h, t)
             i = i + 1
         end
     end
-    local ____self_waves_13 = self.waves
-    ____self_waves_13[#____self_waves_13 + 1] = {
+    local ____self_waves_17 = self.waves
+    ____self_waves_17[#____self_waves_17 + 1] = {
         origin = origin,
         axis = c.axis,
         last = last,
@@ -564,7 +579,7 @@ function DrowLegends.prototype.fly(self, h, w, t)
                         point,
                         u:GetAbsOrigin()
                     ) > w.width then
-                        goto __continue83
+                        goto __continue86
                     end
                     local amount = not w.last and 1 or (central and 1 or 0.5)
                     if w.heroArrows and u:IsRealHero() then
@@ -574,7 +589,7 @@ function DrowLegends.prototype.fly(self, h, w, t)
                             w.heroArrows:set(u, seen)
                         end
                         if seen:has(i) then
-                            goto __continue83
+                            goto __continue86
                         end
                         seen:add(i)
                         damage:set(
@@ -591,7 +606,7 @@ function DrowLegends.prototype.fly(self, h, w, t)
                         )
                     end
                 end
-                ::__continue83::
+                ::__continue86::
             end
             i = i + 1
         end
@@ -738,10 +753,10 @@ function DrowLegends.prototype.OnIntervalThink(self)
     )
 end
 function DrowLegends.prototype.clearRidge(self)
-    local ____opt_16 = self.ridge
-    local ____opt_14 = ____opt_16 and ____opt_16.cue
-    if ____opt_14 ~= nil then
-        ____opt_14:remove()
+    local ____opt_20 = self.ridge
+    local ____opt_18 = ____opt_20 and ____opt_20.cue
+    if ____opt_18 ~= nil then
+        ____opt_18:remove()
     end
     if self.ridge then
         for ____, id in ipairs(self.ridge.marks) do
@@ -768,9 +783,9 @@ function DrowLegends.prototype.reset(self)
             clear(id)
         end
     end
-    local ____clear_20 = clear
-    local ____opt_18 = self.counter
-    ____clear_20(____opt_18 and ____opt_18.fx)
+    local ____clear_24 = clear
+    local ____opt_22 = self.counter
+    ____clear_24(____opt_22 and ____opt_22.fx)
     self.waves = {}
     self.cast = nil
     self.counter = nil

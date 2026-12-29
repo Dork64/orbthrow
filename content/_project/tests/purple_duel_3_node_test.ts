@@ -122,6 +122,30 @@ describe("Дуэльные фиолетовые",()=>{
         expect(m.GetModifierTotal_ConstantBlock({attacker:u,damage:650,damage_category:1})).toBe(650);
         expect(m.counter.damage).toBe(450);
     });
+    it.each([false,true])("E берёт оставшееся время движущегося Multishot, прерывание %s",interrupt=>{
+        const {m,h,cast,tick}=fixture(false,"E");
+        let active=true;
+        h.HasModifier=(n:string)=>active&&n==="modifier_drow_ranger_multishot";
+        h.FindModifierByName=vi.fn(()=>({GetRemainingTime:()=>1.2}));
+        cast("E");tick(10.1);
+        expect(m.cast.interval).toBeCloseTo(0.555);
+        tick(10.67);
+        expect(m.cast.next).toBe(2);
+        active=!interrupt;
+        tick(10.70);
+        if(interrupt)expect(m.cast).toBeUndefined();
+        tick(11.23);
+        expect(m.waves.some((w:any)=>w.last)).toBe(!interrupt);
+        expect(m.cast).toBeUndefined();
+        expect(h.FindModifierByName).toHaveBeenCalledTimes(1);
+    });
+    it("E без данных о времени сохраняет резервное расписание",()=>{
+        const {m,h,cast,tick}=fixture(false,"E");
+        h.HasModifier=(n:string)=>n==="modifier_drow_ranger_multishot";
+        h.FindModifierByName=()=>({GetRemainingTime:()=>-1});
+        cast("E");tick(10.1);
+        expect(m.cast.interval).toBeCloseTo(0.765);
+    });
     it("E последний залп считает каждую стрелу один раз даже в разных кадрах",()=>{
         const {m,h,u,cast}=fixture(false,"E");
         h.IsChanneling=()=>true;
