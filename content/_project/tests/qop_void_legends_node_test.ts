@@ -8,7 +8,6 @@ vi.mock("../src/vscripts/core/orbstore",()=>({bonusesOf:()=>stats}));
 vi.mock("../src/vscripts/core/legend_cue",()=>({legendCue:cue}));
 let Queen:any,Void:any,Wing:any,t=1;
 const pos=(x=0,y=0,z=0)=>({x,y,z});
-const skills=[...qop.orbs,...voidData.orbs].filter(o=>o.r==="legend");
 const values:Record<string,number>={projectile_speed:900,duration_damage:100,damage_interval:3,area_of_effect:600,damage:400,
     distance:900,starting_aoe:100,final_aoe:450,knockback_distance:350,knockback_duration:1.4,backtrack_duration:2,radius:500,duration:4};
 function unit(x:number,team=2){
@@ -20,11 +19,11 @@ function unit(x:number,team=2){
         IsDisarmed:()=>false,FindModifierByNameAndCaster:vi.fn(),AddNewModifier:vi.fn(),FindAbilityByName:vi.fn()};
 }
 const damage=vi.fn(({damage})=>damage/2),line=vi.fn(),radius=vi.fn();
-function setup(ctor:any){
+function setup(ctor:any,branches="QWER"){
     const h=unit(0,1),u=unit(100),m=new ctor(),a:any={};
     m.GetParent=()=>h;
-    for(const o of skills){
-        stats.code[o.id]=1;
+    for(const o of (ctor===Queen?qop:voidData).orbs.filter(o=>o.r==="legend")){
+        if(branches.includes(o.branch))stats.code[o.id]=1;
         a[o.id]={GetAbilityName:()=>o.ab,GetCursorTarget:()=>u,GetCursorPosition:()=>pos(100,0),GetSpecialValueFor:(k:string)=>values[k]??0,
             GetLevel:()=>1,OnSpellStart:vi.fn(),IsItem:()=>false,IsToggle:()=>false,GetAbilityType:()=>0,EndCooldown:vi.fn()};
     }
@@ -87,6 +86,14 @@ describe("Queen of Pain",()=>{
         wing.OnAttack({attacker:u});wing.OnAttack({attacker:u});
         expect(damage).toHaveBeenCalledTimes(2);
     });
+    it("ordinary Scream with only legendary Blink cannot block or counter",()=>{
+        const {m,u,a,cast,tick}=setup(Queen,"W");
+        cast("qop_l_scream");
+        expect(m.GetModifierTotal_ConstantBlock({attacker:u,damage:800,damage_category:1,damage_flags:0})).toBe(0);
+        tick(1.03);tick(1.5);
+        expect(a.qop_l_scream.OnSpellStart).not.toHaveBeenCalled();
+        expect(damage).not.toHaveBeenCalled();
+    });
     it("blocks only the first direct attack and releases a single scream",()=>{
         const {m,h,u,a,cast,tick}=setup(Queen);
         cast("qop_l_scream");
@@ -125,6 +132,13 @@ describe("Queen of Pain",()=>{
     });
 });
 describe("Faceless Void",()=>{
+    it("ordinary Time Walk with only legendary Time Lock cannot charge the next hit",()=>{
+        const {m,h,u,a,attack}=setup(Void,"E");
+        m.OnTakeDamage({unit:h,attacker:u,damage:900,damage_flags:0});
+        const e={unit:h,ability:a.void_l_walk};m.OnAbilityExecuted(e);h.hp+=200;m.OnAbilityFullyCast(e);
+        m.OnAttackLanded(attack);
+        expect(damage).not.toHaveBeenCalled();
+    });
     it.each([[0,100],[200,250],[900,500]])("charges only actual hero healing %i, capped at 20%%", (heal,expected)=>{
         const {m,h,u,a,attack}=setup(Void);
         m.OnTakeDamage({unit:h,attacker:u,damage:900,damage_flags:0});

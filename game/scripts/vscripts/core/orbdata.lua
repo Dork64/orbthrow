@@ -5109,10 +5109,10 @@ ____exports.UPGRADE_DEFS = {
         hero = "npc_dota_hero_drow_ranger",
         branch = "Q",
         ability = "drow_ranger_frost_arrows",
-        mods = {},
+        mods = {{key = "frost_arrows_movement_speed", add = -8, unit = "", base = -45}},
         cd = 0,
         max = 1,
-        code = true
+        code = false
     },
     {
         id = "drow_p_chill",
@@ -5120,10 +5120,10 @@ ____exports.UPGRADE_DEFS = {
         hero = "npc_dota_hero_drow_ranger",
         branch = "Q",
         ability = "drow_ranger_frost_arrows",
-        mods = {},
+        mods = {{key = "damage", add = 12, unit = "", base = 30}},
         cd = 0,
         max = 1,
-        code = true
+        code = false
     },
     {
         id = "drow_p_silent",
@@ -5131,10 +5131,10 @@ ____exports.UPGRADE_DEFS = {
         hero = "npc_dota_hero_drow_ranger",
         branch = "W",
         ability = "drow_ranger_wave_of_silence",
-        mods = {},
+        mods = {{key = "silence_duration", add = 0.4, unit = "", base = 6}},
         cd = 0,
         max = 1,
-        code = true
+        code = false
     },
     {
         id = "drow_p_gale",
@@ -5142,10 +5142,10 @@ ____exports.UPGRADE_DEFS = {
         hero = "npc_dota_hero_drow_ranger",
         branch = "W",
         ability = "drow_ranger_wave_of_silence",
-        mods = {},
+        mods = {{key = "wave_width", add = 40, unit = "", base = 250}},
         cd = 0,
         max = 1,
-        code = true
+        code = false
     },
     {
         id = "drow_p_hunt",
@@ -5153,10 +5153,10 @@ ____exports.UPGRADE_DEFS = {
         hero = "npc_dota_hero_drow_ranger",
         branch = "E",
         ability = "drow_ranger_multishot",
-        mods = {},
+        mods = {{key = "arrow_width", add = 12, unit = "", base = 90}},
         cd = 0,
         max = 1,
-        code = true
+        code = false
     },
     {
         id = "drow_p_hunter",
@@ -5164,10 +5164,10 @@ ____exports.UPGRADE_DEFS = {
         hero = "npc_dota_hero_drow_ranger",
         branch = "E",
         ability = "drow_ranger_multishot",
-        mods = {},
+        mods = {{key = "arrow_speed", add = 250, unit = "", base = 1300}},
         cd = 0,
         max = 1,
-        code = true
+        code = false
     },
     {
         id = "drow_p_precise",
@@ -5175,10 +5175,10 @@ ____exports.UPGRADE_DEFS = {
         hero = "npc_dota_hero_drow_ranger",
         branch = "R",
         ability = "drow_ranger_marksmanship",
-        mods = {},
+        mods = {{key = "bonus_damage", add = 15, unit = "", base = 90}},
         cd = 0,
         max = 1,
-        code = true
+        code = false
     },
     {
         id = "drow_p_range",
@@ -6271,10 +6271,10 @@ ____exports.UPGRADE_DEFS = {
         hero = "npc_dota_hero_luna",
         branch = "Q",
         ability = "luna_lucent_beam",
-        mods = {},
+        mods = {{key = "stun_duration", add = 0.15, unit = "", base = 0.6}},
         cd = 0,
         max = 1,
-        code = true
+        code = false
     },
     {
         id = "luna_p_flash",
@@ -6282,10 +6282,10 @@ ____exports.UPGRADE_DEFS = {
         hero = "npc_dota_hero_luna",
         branch = "Q",
         ability = "luna_lucent_beam",
-        mods = {},
+        mods = {{key = "beam_damage", add = 40, unit = "", base = 300}},
         cd = 0,
         max = 1,
-        code = true
+        code = false
     },
     {
         id = "luna_p_guard",
@@ -6304,10 +6304,10 @@ ____exports.UPGRADE_DEFS = {
         hero = "npc_dota_hero_luna",
         branch = "W",
         ability = "luna_lunar_orbit",
-        mods = {},
+        mods = {{key = "rotating_glaives_collision_damage", add = 5, unit = "", base = 40}},
         cd = 0,
         max = 1,
-        code = true
+        code = false
     },
     {
         id = "luna_p_sharp",
@@ -6326,10 +6326,10 @@ ____exports.UPGRADE_DEFS = {
         hero = "npc_dota_hero_luna",
         branch = "E",
         ability = "luna_moon_glaive",
-        mods = {{key = "bounces", add = 2, unit = "", base = 6}},
+        mods = {},
         cd = 0,
         max = 1,
-        code = false
+        code = true
     },
     {
         id = "luna_p_night",

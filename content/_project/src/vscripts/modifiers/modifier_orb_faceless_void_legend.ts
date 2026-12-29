@@ -104,7 +104,7 @@ export class VoidLegends extends ModBase {
         this.walk=undefined;
         const healed=w&&now()-w.at<1?Math.max(0,w.gain,h.GetHealth()-w.hp):0;
         const actual=Math.min(w?.eligible??0,healed);
-        const bonus=Math.min(h.GetMaxHealth()*0.2,actual*(this.stats().awake?1:0.75));
+        const bonus=Math.min(h.GetMaxHealth()*(this.has("void_p_shatter")?0.25:0.2),actual*(this.stats().awake?1:0.75));
         this.charge={skill:a,end:now()+(this.has("void_p_afterimage")?4:3),bonus};
         this.wounds=[];
         legendCue(h,"faceless_void_q",h.GetAbsOrigin(),0.55);
@@ -124,7 +124,7 @@ export class VoidLegends extends ModBase {
         }
         if(n===Q&&this.has("void_l_walk"))this.arm(a);
         if(n===W&&this.has("void_l_dilation")){
-            const p=h.GetAbsOrigin(),dur=this.stats().awake?5:4;
+            const p=h.GetAbsOrigin(),dur=(this.stats().awake?5:4)+(this.has("void_p_stagnation")?0.75:0);
             legendCue(h,"faceless_void_w",p,0.65);
             for(const target of FindUnitsInRadius(h.GetTeamNumber(),p,undefined,a.GetSpecialValueFor("radius"),
                 UnitTargetTeam.ENEMY,UnitTargetType.HERO,UnitTargetFlags.NONE,FindOrder.ANY,false)){
@@ -154,7 +154,7 @@ export class VoidLegends extends ModBase {
         if(!w)return;
         m.next=t+1;
         legendCue(h,"faceless_void_w",u.GetAbsOrigin(),0.28);
-        this.physical(u,w,1,this.has("void_p_stagnation")?40:0);
+        this.physical(u,w,this.has("void_p_timeguard")?1.15:1);
     }
     private ordinary(e:ModifierAttackEvent){
         const h=this.GetParent();
@@ -170,11 +170,11 @@ export class VoidLegends extends ModBase {
         const h=this.GetParent(),u=e.target,a=h.FindAbilityByName(E);
         if(!a||a.GetLevel()===0||h.PassivesDisabled()||h.IsDisarmed()||now()<this.ready||!this.has("void_l_lock")||
             distance(h.GetAbsOrigin(),u.GetAbsOrigin())>h.Script_GetAttackRange()+h.GetHullRadius()+u.GetHullRadius())return;
-        this.ready=now()+(this.stats().awake?4:5);
+        this.ready=now()+(this.stats().awake?4:5)-(this.has("void_p_fifth")?0.75:0);
         this.swing={target:u,record:this.record?.target===u?this.record.record:undefined};
         legendCue(h,"faceless_void_e",u.GetAbsOrigin(),0.35);
-        u.AddNewModifier(h,a,SLOW,{duration:this.has("void_p_frozen")?0.5:0.35});
-        this.physical(u,a,this.has("void_p_fifth")?1:0.75);
+        u.AddNewModifier(h,a,SLOW,{duration:this.has("void_p_frozen")?0.6:0.35});
+        this.physical(u,a,0.75);
     }
     // Force the engine's own roll for this attack only, never add a second bash.
     GetModifierOverrideAbilitySpecial(e:ModifierOverrideAbilitySpecialEvent):0|1 {
@@ -203,7 +203,7 @@ export class VoidLegends extends ModBase {
         const charge=this.charge;
         if(!charge||now()>charge.end)return;
         this.charge=undefined;
-        this.physical(u,charge.skill,0.5,charge.bonus+(this.has("void_p_shatter")?50:0));
+        this.physical(u,charge.skill,this.has("void_p_afterimage")?0.65:0.5,charge.bonus);
     }
     GetModifierAttackRangeBonus(){
         if(!IsServer())return 0;
@@ -229,15 +229,15 @@ export class VoidLegends extends ModBase {
             const to=point(a,(b.x-a.x)*k,(b.y-a.y)*k);
             ParticleManager.SetParticleControl(copy.fx,0,to);
             ParticleManager.SetParticleControl(copy.line,0,to);
-            for(const u of FindUnitsInLine(h.GetTeamNumber(),copy.tip,to,undefined,this.has("void_p_chronokill")?125:90,
+            for(const u of FindUnitsInLine(h.GetTeamNumber(),copy.tip,to,undefined,this.has("void_p_chronokill")?120:90,
                 UnitTargetTeam.ENEMY,UnitTargetType.HERO|UnitTargetType.BASIC,UnitTargetFlags.MAGIC_IMMUNE_ENEMIES)){
                 if(!enemy(h,u)||copy.seen?.has(u))continue;
                 if(!copy.seen)copy.seen=new Set();
                 copy.seen.add(u);
-                const scale=s.hits.has(u)?(this.stats().awake?0.65:0.4):1;
+                const scale=s.hits.has(u)?(this.stats().awake?0.65:0.4)+(this.has("void_p_chronokill")?0.1:0):1;
                 s.hits.add(u);
                 const dealt=this.physical(u,s.skill,scale);
-                if(this.has("void_p_feast")&&live(h))h.Heal(dealt*0.15,s.skill);
+                if(this.has("void_p_feast")&&live(h)&&real(u))h.Heal(dealt*0.25,s.skill);
             }
             copy.tip=to;
         }

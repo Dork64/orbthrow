@@ -59,6 +59,8 @@ export class BloodseekerLegends extends ModBase {
     OnCreated(){if(IsServer())this.StartIntervalThink(0.03);}
     private bonuses(){return bonusesOf(this.GetParent().GetPlayerOwnerID(),true,now());}
     private owns(id:string){return (this.bonuses().code[id]??0)>0;}
+    private purple(id:string){return (this.bonuses().code?.[id]??0)>0;}
+    private beat(u:CDOTA_BaseNPC){return u.GetHealthPercent()<(this.purple("bs_p_scent")?60:50)?1.8:3;}
     DeclareFunctions(){return [ModifierFunction.TOTAL_CONSTANT_BLOCK,ModifierFunction.MIN_HEALTH,ModifierFunction.DISABLE_HEALING,
         ModifierFunction.ON_TAKEDAMAGE,ModifierFunction.ON_ORDER,ModifierFunction.ON_ABILITY_FULLY_CAST,ModifierFunction.ON_DEATH];}
 
@@ -72,7 +74,7 @@ export class BloodseekerLegends extends ModBase {
             !this.owns("bs_l_rage"))return 0;
         this.ready=now()+(this.bonuses().awake?45:60);
         const fx=ParticleManager.CreateParticle("particles/units/heroes/hero_bloodseeker/bloodseeker_bloodrage_overhead.vpcf",ParticleAttachment.OVERHEAD_FOLLOW,h);
-        this.heart={until:now()+2,killer:e.attacker,skill:e.inflictor,hits:0,fx};
+        this.heart={until:now()+(this.purple("bs_p_frenzy")?2.4:2),killer:e.attacker,skill:e.inflictor,hits:0,fx};
         legendCue(h,"bloodseeker_q",h.GetAbsOrigin(),1);
         return e.damage-h.GetHealth()+1;
     }
@@ -89,12 +91,12 @@ export class BloodseekerLegends extends ModBase {
             legendCue(h,"bloodseeker_q",h.GetAbsOrigin(),0.55);
             if(++s.hits===2){
                 this.endHeart();
-                h.Heal(h.GetMaxHealth()*0.2,h.FindAbilityByName(Q));
+                h.Heal(h.GetMaxHealth()*(this.purple("bs_p_redrhythm")?0.27:0.2),h.FindAbilityByName(Q));
                 this.damage(u,180,h.FindAbilityByName(Q));
             }
         }
         const w=this.wounds.get(u);
-        if(w&&t>=this.harvest&&t-w.still>=0.6&&dist(w.p,u.GetAbsOrigin())<3&&this.ruptured(u)){
+        if(w&&t>=this.harvest&&t-w.still>=(this.purple("bs_p_hemorrhage")?0.4:0.6)&&dist(w.p,u.GetAbsOrigin())<3&&this.ruptured(u)){
             this.harvest=t+1;w.damage=0;
             const n=this.bonuses().awake?200:140;
             legendCue(h,"bloodseeker_r",u.GetAbsOrigin(),0.5);
@@ -168,8 +170,9 @@ export class BloodseekerLegends extends ModBase {
             if(!r.jaws||left>1||r.hit.has(u)||d<radius-24||d>r.previous+24||
                 (o.x-p.x)*r.facing.x+(o.y-p.y)*r.facing.y>=d*0.70710678)continue;
             r.hit.add(u);
-            shove(h,u,p,Math.min(220,300-(r.pulled.get(u)??0),d-25),0.22,15);
-            if(this.bonuses().awake)this.damage(u,120,r.skill);
+            shove(h,u,p,Math.min(this.purple("bs_p_curse")?280:220,300-(r.pulled.get(u)??0),d-25),0.22,15);
+            const damage=(this.bonuses().awake?120:0)+(this.purple("bs_p_sacrifice")?60:0);
+            if(damage>0)this.damage(u,damage,r.skill);
         }
         r.previous=radius;
     }
@@ -196,8 +199,8 @@ export class BloodseekerLegends extends ModBase {
         if(this.prey!==u){
             this.cancelWarning();this.prey=u;
             if(this.lastPulse===undefined)this.lastPulse=t;
-            this.pulse=this.lastPulse+(u.GetHealthPercent()<50?1.8:3);
-            if(t>this.pulse){this.lastPulse=t;this.pulse=t+(u.GetHealthPercent()<50?1.8:3);}
+            this.pulse=this.lastPulse+this.beat(u);
+            if(t>this.pulse){this.lastPulse=t;this.pulse=t+this.beat(u);}
         }else if(t>=this.pulse-0.35&&t<=this.pulse&&!h.IsRooted())this.armed=true;
     }
     private hunt(t:number){
@@ -207,14 +210,14 @@ export class BloodseekerLegends extends ModBase {
             this.leap=undefined;
             const u=l.target;
             if(real(h,u)&&!u.IsAttackImmune()&&!u.IsInvulnerable()&&!u.IsOutOfGame()&&h.CanEntityBeSeenByMyTeam(u)&&
-                !h.IsStunned()&&!h.IsDisarmed()&&!h.IsHexed()&&dist(u.GetAbsOrigin(),l.point)<=140&&dist(h.GetAbsOrigin(),l.point)<=140)
+                !h.IsStunned()&&!h.IsDisarmed()&&!h.IsHexed()&&dist(u.GetAbsOrigin(),l.point)<=(this.purple("bs_p_hamstring")?190:140)&&dist(h.GetAbsOrigin(),l.point)<=140)
                 h.PerformAttack(u,false,true,true,false,false,false,false);
             return;
         }
         const u=this.prey;
         if(!u)return;
         if(!this.canHunt(u)){this.prey=undefined;this.cancelWarning();return;}
-        this.pulse=(this.lastPulse??t)+(u.GetHealthPercent()<50?1.8:3);
+        this.pulse=(this.lastPulse??t)+this.beat(u);
         if(t<this.pulse-0.35){this.cancelWarning();return;}
         if(this.warning===undefined){
             this.warning=ParticleManager.CreateParticle("particles/units/heroes/hero_bloodseeker/bloodseeker_thirst_owner.vpcf",ParticleAttachment.ABSORIGIN_FOLLOW,h);
@@ -225,7 +228,7 @@ export class BloodseekerLegends extends ModBase {
         }
         if(t<this.pulse)return;
         const jump=this.armed;
-        this.cancelWarning();this.lastPulse=t;this.pulse=t+(u.GetHealthPercent()<50?1.8:3);
+        this.cancelWarning();this.lastPulse=t;this.pulse=t+this.beat(u);
         if(!jump||h.IsRooted()||h.IsStunned()||h.IsHexed()||h.IsDisarmed()||h.IsCommandRestricted()||h.IsChanneling())return;
         const point=u.GetAbsOrigin();
         if(Math.abs(point.x)>MAP.bounds-32||Math.abs(point.y)>MAP.bounds-32||!GridNav.IsTraversable(point)||GridNav.IsBlocked(point))return;
@@ -250,7 +253,8 @@ export class BloodseekerLegends extends ModBase {
             if(t-w.still>=0.6)w.damage=0;
             if(w.damage<=0||t<this.harvest||t-w.still>0.15)continue;
             this.harvest=t+1;
-            this.clots.push({p,fx:mark(flame,p),victim:u,amount:w.damage*(this.bonuses().awake?0.75:0.5),start:t,last:t+0.5,left:false});
+            this.clots.push({p,fx:mark(flame,p),victim:u,amount:w.damage*(this.bonuses().awake?0.75:0.5),start:t,
+                last:t+(this.purple("bs_p_trophy")?0.25:0.5),left:false});
             w.damage=0;
             legendCue(h,"bloodseeker_r",p,0.5);
         }

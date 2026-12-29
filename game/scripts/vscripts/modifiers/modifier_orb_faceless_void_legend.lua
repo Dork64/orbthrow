@@ -204,7 +204,7 @@ function VoidLegends.prototype.arm(self, a)
     ) or 0
     local actual = math.min(w and w.eligible or 0, healed)
     local bonus = math.min(
-        h:GetMaxHealth() * 0.2,
+        h:GetMaxHealth() * (self:has("void_p_shatter") and 0.25 or 0.2),
         actual * (self:stats().awake and 1 or 0.75)
     )
     self.charge = {
@@ -248,7 +248,7 @@ function VoidLegends.prototype.OnAbilityFullyCast(self, e)
     end
     if n == W and self:has("void_l_dilation") then
         local p = h:GetAbsOrigin()
-        local dur = self:stats().awake and 5 or 4
+        local dur = (self:stats().awake and 5 or 4) + (self:has("void_p_stagnation") and 0.75 or 0)
         legendCue(h, "faceless_void_w", p, 0.65)
         for ____, target in ipairs(FindUnitsInRadius(
             h:GetTeamNumber(),
@@ -340,8 +340,7 @@ function VoidLegends.prototype.OnAttack(self, e)
     self:physical(
         u,
         w,
-        1,
-        self:has("void_p_stagnation") and 40 or 0
+        self:has("void_p_timeguard") and 1.15 or 1
     )
 end
 function VoidLegends.prototype.ordinary(self, e)
@@ -370,7 +369,7 @@ function VoidLegends.prototype.OnAttackStart(self, e)
     ) > h:Script_GetAttackRange() + h:GetHullRadius() + u:GetHullRadius() then
         return
     end
-    self.ready = now() + (self:stats().awake and 4 or 5)
+    self.ready = now() + (self:stats().awake and 4 or 5) - (self:has("void_p_fifth") and 0.75 or 0)
     local ____temp_13
     local ____opt_11 = self.record
     if (____opt_11 and ____opt_11.target) == u then
@@ -389,13 +388,9 @@ function VoidLegends.prototype.OnAttackStart(self, e)
         h,
         a,
         SLOW,
-        {duration = self:has("void_p_frozen") and 0.5 or 0.35}
+        {duration = self:has("void_p_frozen") and 0.6 or 0.35}
     )
-    self:physical(
-        u,
-        a,
-        self:has("void_p_fifth") and 1 or 0.75
-    )
+    self:physical(u, a, 0.75)
 end
 function VoidLegends.prototype.GetModifierOverrideAbilitySpecial(self, e)
     local ____temp_16 = not IsServer() or not self.swing or e.ability_special_value ~= "chance_pct"
@@ -471,8 +466,8 @@ function VoidLegends.prototype.OnAttackLanded(self, e)
     self:physical(
         u,
         charge.skill,
-        0.5,
-        charge.bonus + (self:has("void_p_shatter") and 50 or 0)
+        self:has("void_p_afterimage") and 0.65 or 0.5,
+        charge.bonus
     )
 end
 function VoidLegends.prototype.GetModifierAttackRangeBonus(self)
@@ -534,7 +529,7 @@ function VoidLegends.prototype.shatter(self, s)
                 copy.tip,
                 to,
                 nil,
-                self:has("void_p_chronokill") and 125 or 90,
+                self:has("void_p_chronokill") and 120 or 90,
                 DOTA_UNIT_TARGET_TEAM_ENEMY,
                 bit.bor(DOTA_UNIT_TARGET_HERO, DOTA_UNIT_TARGET_BASIC),
                 DOTA_UNIT_TARGET_FLAG_MAGIC_IMMUNE_ENEMIES
@@ -552,11 +547,11 @@ function VoidLegends.prototype.shatter(self, s)
                         copy.seen = __TS__New(Set)
                     end
                     copy.seen:add(u)
-                    local scale = s.hits:has(u) and (self:stats().awake and 0.65 or 0.4) or 1
+                    local scale = s.hits:has(u) and (self:stats().awake and 0.65 or 0.4) + (self:has("void_p_chronokill") and 0.1 or 0) or 1
                     s.hits:add(u)
                     local dealt = self:physical(u, s.skill, scale)
-                    if self:has("void_p_feast") and live(h) then
-                        h:Heal(dealt * 0.15, s.skill)
+                    if self:has("void_p_feast") and live(h) and real(u) then
+                        h:Heal(dealt * 0.25, s.skill)
                     end
                 end
                 ::__continue92::

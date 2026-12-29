@@ -140,8 +140,9 @@ export class LunaLegends extends ModBase {
             ward.SetMinimumGoldBounty(0);
             ward.SetMaximumGoldBounty(0);
             ward.AddNewModifier(h,a,"modifier_orb_luna_pin",{});
-            this.shadow={target:u,ward,hits:0,ends:t+3,skill:a,fx:mark(point,65)};
-            this.shadow.cue=legendCue(h,"luna_q",point,3);
+            const duration=this.owned("luna_p_glare")?3.6:3;
+            this.shadow={target:u,ward,hits:0,ends:t+duration,skill:a,fx:mark(point,65)};
+            this.shadow.cue=legendCue(h,"luna_q",point,duration);
             return;
         }
         const o=this.orbit;
@@ -158,7 +159,7 @@ export class LunaLegends extends ModBase {
         if(++o.hits<3)return;
         this.orbit=undefined;
         clear(o.fx);
-        u.AddNewModifier(h,a,"modifier_orb_luna_rend",{duration:4*(1-u.GetStatusResistance())});
+        u.AddNewModifier(h,a,"modifier_orb_luna_rend",{duration:(this.owned("luna_p_thirdmoon")?5:4)*(1-u.GetStatusResistance())});
         strike(h,u,a,h.GetAverageTrueAttackDamage(u)*(this.awake()?2.5:1.75));
     }
     private launch(h:CDOTA_BaseNPC,u:CDOTA_BaseNPC,skill:CDOTABaseAbility,index:number,damage:number){
@@ -174,7 +175,7 @@ export class LunaLegends extends ModBase {
         if(s&&u===s.ward){
             if(now()>=s.ends||!enemy(h,s.target)||distance(s.target.GetAbsOrigin(),s.ward.GetAbsOrigin())<=65){this.dropShadow();return;}
             const damage=e.original_damage>1?e.original_damage:h.GetAverageTrueAttackDamage(s.target);
-            strike(h,s.target,s.skill,damage*(this.awake()?1:0.75));
+            strike(h,s.target,s.skill,damage*((this.awake()?1:0.75)+(this.owned("luna_p_flash")?0.1:0)));
             h.EmitSound("Hero_Luna.MoonGlaive.Impact");
             if(++s.hits>=2)this.dropShadow();
             return;
@@ -197,12 +198,12 @@ export class LunaLegends extends ModBase {
         if(g.outbound){
             this.dropRally();
             if(u.IsAttackImmune())return;
-            strike(h,u,g.skill,g.damage*(0.2+0.4*g.index));
+            strike(h,u,g.skill,g.damage*(0.2+0.4*g.index+(this.owned("luna_p_sharp")?0.1:0)));
             u.EmitSound("Hero_Luna.MoonGlaive.Impact");
             if(g.index<3&&enemy(h,u))this.launch(h,u,g.skill,g.index+1,g.damage);
             return;
         }
-        if(t>g.at+(this.awake()?0.65:0.45)){this.dropRally();return;}
+        if(t>g.at+(this.awake()?0.65:0.45)+(this.owned("luna_p_bounce")?0.15:0)){this.dropRally();return;}
         if(!h.IsMoving()||distance(p,g.point)>64||h.IsStunned()||h.IsHexed()||h.IsDisarmed())return;
         if(!h.CanEntityBeSeenByMyTeam(u)||distance(p,end)>h.Script_GetAttackRange()+150||u.IsAttackImmune()){this.dropRally();return;}
         g.outbound=true;g.at=t+distance(p,end)/1600;g.start=t;g.from=p;
@@ -260,9 +261,9 @@ export class LunaLegends extends ModBase {
         r.spent=true;
         this.reveal();
         if(t<this.leapReady||t>=r.ends||!enemy(h,u)||!this.inArea(h,r))return;
-        this.leapReady=t+1.5;
+        this.leapReady=t+(this.owned("luna_p_night")?1.2:1.5);
         this.leap={target:u,skill:r.skill,from,start:t,at:t+0.23,fx:mark(from,48),
-            damage:h.GetAverageTrueAttackDamage(u)*(this.awake()?1.5:1)};
+            damage:h.GetAverageTrueAttackDamage(u)*((this.awake()?1.5:1)+(this.owned("luna_p_harvest")?0.25:0))};
         this.leap.cue=legendCue(h,"luna_r",from,0.3);
     }
     OnIntervalThink(){
@@ -277,7 +278,7 @@ export class LunaLegends extends ModBase {
             if(valid&&o.fx!==undefined)ParticleManager.SetParticleControl(o.fx,0,o.unit.GetAbsOrigin());
             if(!valid||Math.abs(distance(h.GetAbsOrigin(),o.unit.GetAbsOrigin())-o.radius)>100){
                 o.outside=o.outside??t;
-                if(!valid||t-o.outside>=0.4){
+                if(!valid||t-o.outside>=(this.owned("luna_p_guard")?0.65:0.4)){
                     clear(o.fx);o.unit=undefined;o.fx=undefined;o.outside=undefined;o.hits=0;
                 }
             }else o.outside=undefined;

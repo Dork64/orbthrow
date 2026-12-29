@@ -11,15 +11,14 @@
      "t": "buff",
      "dur": "duration",
      "props": {
-      "ms": 15,
-      "ls": 12
+      "as": 35
      }
     }
    ],
    "ru": "Неистовство",
    "en": "Frenzy",
-   "ru_d": "Bloodrage дает Сикеру +15% скорости бега и 12% вампиризма",
-   "en_d": "Bloodrage grants Bloodseeker +15% movement speed and 12% lifesteal"
+   "ru_d": "При применении Bloodrage вы получаете +35 к скорости атаки на время действия. Второе сердце даёт 2,4 с на два удара вместо 2 с.",
+   "en_d": "Casting Bloodrage grants you +35 attack speed for its duration. Second Heart gives you 2.4s instead of 2s to land both hits."
   },
   {
    "id": "bs_p_redrhythm",
@@ -28,22 +27,17 @@
    "ab": "bloodseeker_bloodrage",
    "fx": [
     {
-     "t": "hit",
-     "by": "attack",
-     "win": "duration",
-     "heroOnly": 1,
-     "every": 4,
-     "icd": 1,
-     "extra": {
-      "atk": 30,
-      "type": "phys"
+     "t": "buff",
+     "dur": "duration",
+     "props": {
+      "ls": 14
      }
     }
    ],
    "ru": "Кровавый ритм",
    "en": "Blood Rhythm",
-   "ru_d": "Во время Bloodrage каждая 4-я атака по одному герою наносит ещё 30% урона атаки физическим уроном; не чаще раза в секунду по цели",
-   "en_d": "During Bloodrage every fourth attack on the same hero deals 30% attack damage as extra physical damage; at most once per second per target"
+   "ru_d": "При применении Bloodrage вы получаете 14% вампиризма на время действия. Второй удар Второго сердца восстанавливает 27% максимального здоровья вместо 20%.",
+   "en_d": "Casting Bloodrage grants you 14% lifesteal for its duration. Second Heart restores 27% of max health instead of 20% on the second hit."
   },
   {
    "id": "bs_p_curse",
@@ -57,16 +51,17 @@
      "heroOnly": 1,
      "debuff": {
       "props": {
-       "healred": 40
+       "ms": -20,
+       "healred": 25
       },
-      "dur": 6
+      "dur": 2.5
      }
     }
    ],
    "ru": "Кровавое проклятие",
    "en": "Blood Curse",
-   "ru_d": "Blood Rite снижает получаемое врагами лечение на 40% на 6 с",
-   "en_d": "Blood Rite reduces enemies' healing received by 40% for 6 s"
+   "ru_d": "Урон Blood Rite замедляет героев на 20% и снижает получаемое лечение на 25% на 2,5 с. Пасть близнецов тянет на 280 вместо 220. Общий предел с Зовом крови — 300.",
+   "en_d": "Blood Rite damage slows heroes by 20% and reduces healing received by 25% for 2.5s. Twin Maw pulls up to 280 instead of 220. The combined cap with Call of Blood remains 300."
   },
   {
    "id": "bs_p_sacrifice",
@@ -75,16 +70,21 @@
    "ab": "bloodseeker_blood_bath",
    "fx": [
     {
-     "t": "kill",
-     "by": "ab",
-     "heal": 30,
-     "cdpct": 100
+     "t": "buff",
+     "dur": 3,
+     "props": {
+      "ms": 8
+     },
+     "shield": {
+      "base": 140,
+      "dur": 3
+     }
     }
    ],
-   "ru": "Жертвоприношение",
-   "en": "Sacrifice",
-   "ru_d": "Убийство Blood Rite восполняет 30% здоровья и сразу перезаряжает его",
-   "en_d": "A kill with Blood Rite restores 30% health and instantly refreshes it"
+   "ru": "Кровавый оберег",
+   "en": "Blood Ward",
+   "ru_d": "При применении Blood Rite вы получаете щит на 140 урона и +8% к скорости передвижения на 3 с. Клыки Пасти близнецов наносят дополнительно 60 магического урона.",
+   "en_d": "Casting Blood Rite grants a 140 damage shield and +8% movement speed for 3s. Twin Maw's fangs deal an extra 60 magical damage."
   },
   {
    "id": "bs_p_scent",
@@ -94,14 +94,14 @@
    "fx": [
     {
      "t": "vs",
-     "lowhp": 40,
-     "pct": 15
+     "lowhp": 60,
+     "pct": 9
     }
    ],
    "ru": "Запах крови",
    "en": "Scent of Blood",
-   "ru_d": "+15% урона по героям ниже 40% здоровья",
-   "en_d": "+15% damage against heroes below 40% health"
+   "ru_d": "Вы наносите на 9% больше урона врагам со здоровьем ниже 60%. Пульс добычи ускоряется до 1,8 с уже ниже 60% здоровья вместо 50%.",
+   "en_d": "Deal 9% more damage to enemies below 60% health. Prey Pulse speeds up to a 1.8s interval below 60% health instead of 50%."
   },
   {
    "id": "bs_p_hamstring",
@@ -115,17 +115,16 @@
      "heroOnly": 1,
      "debuff": {
       "props": {
-       "ms": -8
+       "ms": -15
       },
-      "dur": 3,
-      "max": 4
+      "dur": 2
      }
     }
    ],
    "ru": "Подрезать сухожилия",
    "en": "Hamstring",
-   "ru_d": "Атаки по героям замедляют на 8% на 3 с (до 4 раз)",
-   "en_d": "Attacks on heroes slow by 8% for 3 s (up to 4 times)"
+   "ru_d": "Атаки замедляют героев на 15% на 2 с. Пульс добычи наносит удар, если цель в радиусе 190 от точки приземления вместо 140.",
+   "en_d": "Attacks slow heroes by 15% for 2s. Prey Pulse strikes if the target is within 190 of the landing point instead of 140."
   },
   {
    "id": "bs_p_hemorrhage",
@@ -139,16 +138,16 @@
      "heroOnly": 1,
      "debuff": {
       "props": {
-       "healred": 50
+       "healred": 35
       },
-      "dur": "duration"
+      "dur": 2.5
      }
     }
    ],
    "ru": "Кровотечение",
    "en": "Hemorrhage",
-   "ru_d": "Цель Rupture получает на 50% меньше лечения",
-   "en_d": "The Rupture target receives 50% less healing"
+   "ru_d": "Урон Rupture снижает получаемое героями лечение на 35% на 2,5 с. Для удара Переливания цели достаточно стоять на месте 0,4 с вместо 0,6 с.",
+   "en_d": "Rupture damage reduces healing received by heroes by 35% for 2.5s. Transfusion's strike requires the target to stand still for just 0.4s instead of 0.6s."
   },
   {
    "id": "bs_p_trophy",
@@ -157,17 +156,17 @@
    "ab": "bloodseeker_rupture",
    "fx": [
     {
-     "t": "kill",
-     "by": "win",
-     "win": "duration",
-     "cdpct": 35,
-     "heal": 20
+     "t": "buff",
+     "dur": "duration",
+     "props": {
+      "ms": 14
+     }
     }
    ],
-   "ru": "Трофей",
-   "en": "Trophy",
-   "ru_d": "Убийство героя, пока действует Rupture: +20% здоровья и −35% оставшейся перезарядки Rupture",
-   "en_d": "A hero kill while Rupture is active: +20% health and −35% of Rupture's remaining cooldown"
+   "ru": "Погоня",
+   "en": "Pursuit",
+   "ru_d": "При применении Rupture вы получаете +14% к скорости передвижения на время действия. Сгустки Переливания движутся к вам через 0,25 с вместо 0,5 с.",
+   "en_d": "Casting Rupture grants you +14% movement speed for its duration. Transfusion clots start moving toward you after 0.25s instead of 0.5s."
   },
   {
    "id": "bs_m_trail",

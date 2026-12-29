@@ -110,6 +110,13 @@ end
 function BloodseekerLegends.prototype.owns(self, id)
     return (self:bonuses().code[id] or 0) > 0
 end
+function BloodseekerLegends.prototype.purple(self, id)
+    local ____opt_0 = self:bonuses().code
+    return (____opt_0 and ____opt_0[id] or 0) > 0
+end
+function BloodseekerLegends.prototype.beat(self, u)
+    return u:GetHealthPercent() < (self:purple("bs_p_scent") and 60 or 50) and 1.8 or 3
+end
 function BloodseekerLegends.prototype.DeclareFunctions(self)
     return {
         MODIFIER_PROPERTY_TOTAL_CONSTANT_BLOCK,
@@ -138,7 +145,7 @@ function BloodseekerLegends.prototype.GetModifierTotal_ConstantBlock(self, e)
     self.ready = now() + (self:bonuses().awake and 45 or 60)
     local fx = ParticleManager:CreateParticle("particles/units/heroes/hero_bloodseeker/bloodseeker_bloodrage_overhead.vpcf", PATTACH_OVERHEAD_FOLLOW, h)
     self.heart = {
-        ["until"] = now() + 2,
+        ["until"] = now() + (self:purple("bs_p_frenzy") and 2.4 or 2),
         killer = e.attacker,
         skill = e.inflictor,
         hits = 0,
@@ -181,13 +188,13 @@ function BloodseekerLegends.prototype.strike(self, u)
             h:GetAbsOrigin(),
             0.55
         )
-        local ____s_0, ____hits_1 = s, "hits"
-        local ____s_hits_2 = ____s_0[____hits_1] + 1
-        ____s_0[____hits_1] = ____s_hits_2
-        if ____s_hits_2 == 2 then
+        local ____s_2, ____hits_3 = s, "hits"
+        local ____s_hits_4 = ____s_2[____hits_3] + 1
+        ____s_2[____hits_3] = ____s_hits_4
+        if ____s_hits_4 == 2 then
             self:endHeart()
             h:Heal(
-                h:GetMaxHealth() * 0.2,
+                h:GetMaxHealth() * (self:purple("bs_p_redrhythm") and 0.27 or 0.2),
                 h:FindAbilityByName(Q)
             )
             self:damage(
@@ -198,7 +205,7 @@ function BloodseekerLegends.prototype.strike(self, u)
         end
     end
     local w = self.wounds:get(u)
-    if w and t >= self.harvest and t - w.still >= 0.6 and dist(
+    if w and t >= self.harvest and t - w.still >= (self:purple("bs_p_hemorrhage") and 0.4 or 0.6) and dist(
         w.p,
         u:GetAbsOrigin()
     ) < 3 and self:ruptured(u) then
@@ -315,8 +322,8 @@ function BloodseekerLegends.prototype.OnAbilityFullyCast(self, e)
         pulled = __TS__New(Map),
         previous = radius
     }
-    local ____self_rites_3 = self.rites
-    ____self_rites_3[#____self_rites_3 + 1] = r
+    local ____self_rites_5 = self.rites
+    ____self_rites_5[#____self_rites_5 + 1] = r
     if not jaws then
         return
     end
@@ -330,8 +337,8 @@ function BloodseekerLegends.prototype.OnAbilityFullyCast(self, e)
             local x = facing.x * c - facing.y * s
             local y = facing.x * s + facing.y * c
             local point = Vector(center.x + x * radius, center.y + y * radius, center.z)
-            local ____r_teeth_4 = r.teeth
-            ____r_teeth_4[#____r_teeth_4 + 1] = {
+            local ____r_teeth_6 = r.teeth
+            ____r_teeth_6[#____r_teeth_6 + 1] = {
                 x = x,
                 y = y,
                 fx = (i == 0 or i == 16) and mark(ring, point, 42) or mark(flame, point)
@@ -397,7 +404,7 @@ function BloodseekerLegends.prototype.rite(self, r, t)
                 )
             end
             if not r.jaws or left > 1 or r.hit:has(u) or d < radius - 24 or d > r.previous + 24 or (o.x - p.x) * r.facing.x + (o.y - p.y) * r.facing.y >= d * 0.70710678 then
-                goto __continue53
+                goto __continue55
             end
             r.hit:add(u)
             shove(
@@ -405,18 +412,19 @@ function BloodseekerLegends.prototype.rite(self, r, t)
                 u,
                 p,
                 math.min(
-                    220,
+                    self:purple("bs_p_curse") and 280 or 220,
                     300 - (r.pulled:get(u) or 0),
                     d - 25
                 ),
                 0.22,
                 15
             )
-            if self:bonuses().awake then
-                self:damage(u, 120, r.skill)
+            local damage = (self:bonuses().awake and 120 or 0) + (self:purple("bs_p_sacrifice") and 60 or 0)
+            if damage > 0 then
+                self:damage(u, damage, r.skill)
             end
         end
-        ::__continue53::
+        ::__continue55::
     end
     r.previous = radius
 end
@@ -444,12 +452,12 @@ function BloodseekerLegends.prototype.OnOrder(self, e)
         return
     end
     local u = e.target
-    local ____temp_7 = e.order_type ~= DOTA_UNIT_ORDER_ATTACK_TARGET or not self:canHunt(u)
-    if not ____temp_7 then
-        local ____opt_5 = h:FindAbilityByName(E)
-        ____temp_7 = (____opt_5 and ____opt_5:GetLevel() or 0) < 1
+    local ____temp_9 = e.order_type ~= DOTA_UNIT_ORDER_ATTACK_TARGET or not self:canHunt(u)
+    if not ____temp_9 then
+        local ____opt_7 = h:FindAbilityByName(E)
+        ____temp_9 = (____opt_7 and ____opt_7:GetLevel() or 0) < 1
     end
-    if ____temp_7 then
+    if ____temp_9 then
         self.prey = nil
         self:cancelWarning()
         return
@@ -461,10 +469,10 @@ function BloodseekerLegends.prototype.OnOrder(self, e)
         if self.lastPulse == nil then
             self.lastPulse = t
         end
-        self.pulse = self.lastPulse + (u:GetHealthPercent() < 50 and 1.8 or 3)
+        self.pulse = self.lastPulse + self:beat(u)
         if t > self.pulse then
             self.lastPulse = t
-            self.pulse = t + (u:GetHealthPercent() < 50 and 1.8 or 3)
+            self.pulse = t + self:beat(u)
         end
     elseif t >= self.pulse - 0.35 and t <= self.pulse and not h:IsRooted() then
         self.armed = true
@@ -482,7 +490,7 @@ function BloodseekerLegends.prototype.hunt(self, t)
         if real(h, u) and not u:IsAttackImmune() and not u:IsInvulnerable() and not u:IsOutOfGame() and h:CanEntityBeSeenByMyTeam(u) and not h:IsStunned() and not h:IsDisarmed() and not h:IsHexed() and dist(
             u:GetAbsOrigin(),
             l.point
-        ) <= 140 and dist(
+        ) <= (self:purple("bs_p_hamstring") and 190 or 140) and dist(
             h:GetAbsOrigin(),
             l.point
         ) <= 140 then
@@ -508,7 +516,7 @@ function BloodseekerLegends.prototype.hunt(self, t)
         self:cancelWarning()
         return
     end
-    self.pulse = (self.lastPulse or t) + (u:GetHealthPercent() < 50 and 1.8 or 3)
+    self.pulse = (self.lastPulse or t) + self:beat(u)
     if t < self.pulse - 0.35 then
         self:cancelWarning()
         return
@@ -530,7 +538,7 @@ function BloodseekerLegends.prototype.hunt(self, t)
     local jump = self.armed
     self:cancelWarning()
     self.lastPulse = t
-    self.pulse = t + (u:GetHealthPercent() < 50 and 1.8 or 3)
+    self.pulse = t + self:beat(u)
     if not jump or h:IsRooted() or h:IsStunned() or h:IsHexed() or h:IsDisarmed() or h:IsCommandRestricted() or h:IsChanneling() then
         return
     end
@@ -569,7 +577,7 @@ function BloodseekerLegends.prototype.transfusion(self, t)
                 if t - w.since > 0.15 then
                     self.wounds:delete(u)
                 end
-                goto __continue85
+                goto __continue87
             end
             local p = u:GetAbsOrigin()
             local d = dist(p, w.p)
@@ -585,23 +593,23 @@ function BloodseekerLegends.prototype.transfusion(self, t)
                 w.damage = 0
             end
             if w.damage <= 0 or t < self.harvest or t - w.still > 0.15 then
-                goto __continue85
+                goto __continue87
             end
             self.harvest = t + 1
-            local ____self_clots_8 = self.clots
-            ____self_clots_8[#____self_clots_8 + 1] = {
+            local ____self_clots_10 = self.clots
+            ____self_clots_10[#____self_clots_10 + 1] = {
                 p = p,
                 fx = mark(flame, p),
                 victim = u,
                 amount = w.damage * (self:bonuses().awake and 0.75 or 0.5),
                 start = t,
-                last = t + 0.5,
+                last = t + (self:purple("bs_p_trophy") and 0.25 or 0.5),
                 left = false
             }
             w.damage = 0
             legendCue(h, "bloodseeker_r", p, 0.5)
         end
-        ::__continue85::
+        ::__continue87::
     end
     local dest = h:GetAbsOrigin()
     do

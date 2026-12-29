@@ -6,140 +6,77 @@
    "r": "purple",
    "branch": "Q",
    "ab": "drow_ranger_frost_arrows",
-   "fx": [
-    {
-     "t": "hit",
-     "by": "attack",
-     "heroOnly": 1,
-     "every": 4,
-     "debuff": {
-      "props": {
-       "root": 1
-      },
-      "dur": 0.6
-     }
-    }
-   ],
+   "mods": "frost_arrows_movement_speed:-8",
    "ru": "Ледяная хватка",
    "en": "Icy Grip",
-   "ru_d": "Каждая 4-я атака по одному герою обездвиживает его на 0.6 с",
-   "en_d": "Every 4th attack on the same hero roots it for 0.6 s"
+   "ru_d": "Frost Arrows замедляет ещё на 8 п. п. С легендаркой удар о гребень оглушает на 1,15 с вместо 0,8 с.",
+   "en_d": "Frost Arrows slows by 8 more percentage points. With the legend, ridge impacts stun for 1.15s instead of 0.8s."
   },
   {
    "id": "drow_p_chill",
    "r": "purple",
    "branch": "Q",
    "ab": "drow_ranger_frost_arrows",
-   "fx": [
-    {
-     "t": "hit",
-     "by": "attack",
-     "heroOnly": 1,
-     "debuff": {
-      "props": {
-       "as": -10
-      },
-      "dur": 2,
-      "max": 5
-     }
-    }
-   ],
-   "ru": "Холод",
-   "en": "Chill",
-   "ru_d": "Атаки по героям снижают их скорость атаки на 10 на 2 с (до 5 раз)",
-   "en_d": "Attacks on heroes reduce their attack speed by 10 for 2 s (up to 5 times)"
+   "mods": "damage:+12",
+   "ru": "Широкий гребень",
+   "en": "Wide Ridge",
+   "ru_d": "Frost Arrows наносит ещё 12 урона. С легендаркой зона столкновения с гребнем расширяется с 260 до 360 в ширину и с 80 до 110 в глубину.",
+   "en_d": "Frost Arrows deals 12 extra damage. With the legend, the ridge collision area grows from 260 to 360 wide and from 80 to 110 deep."
   },
   {
    "id": "drow_p_silent",
    "r": "purple",
    "branch": "W",
    "ab": "drow_ranger_wave_of_silence",
-   "fx": [
-    {
-     "t": "vs",
-     "cond": "silenced",
-     "pct": 20
-    }
-   ],
-   "ru": "Тишина убивает",
-   "en": "Silent Death",
-   "ru_d": "+20% урона по врагам под немотой",
-   "en_d": "+20% damage against silenced enemies"
+   "mods": "silence_duration:+0.4",
+   "ru": "Ответный удар",
+   "en": "Reprisal",
+   "ru_d": "Gust продлевает немоту на 0,4 с. С легендаркой ответная стрела наносит ещё 50 физического урона сверх обычного предела.",
+   "en_d": "Gust silences for 0.4s longer. With the legend, the countershot adds 50 physical damage after the cap."
   },
   {
    "id": "drow_p_gale",
    "r": "purple",
    "branch": "W",
    "ab": "drow_ranger_wave_of_silence",
-   "fx": [
-    {
-     "t": "buff",
-     "dur": 3,
-     "props": {
-      "ms": 20,
-      "evasion": 20
-     }
-    }
-   ],
-   "ru": "Попутный ветер",
-   "en": "Tailwind",
-   "ru_d": "После Gust +20% скорости бега и +20% уклонения на 3 с",
-   "en_d": "After Gust +20% movement speed and +20% evasion for 3 s"
+   "mods": "wave_width:+40",
+   "ru": "Ветровой заслон",
+   "en": "Wind Guard",
+   "ru_d": "+40 к ширине Gust. С легендаркой окно блока длится 0,7 с вместо 0,5 с.",
+   "en_d": "+40 Gust width. With the legend, the block window lasts 0.7s instead of 0.5s."
   },
   {
    "id": "drow_p_hunt",
    "r": "purple",
    "branch": "E",
    "ab": "drow_ranger_multishot",
-   "fx": [
-    {
-     "t": "buff",
-     "dur": 3,
-     "props": {
-      "ls": 20
-     }
-    }
-   ],
-   "ru": "Кровавая стрельба",
-   "en": "Bloody Volley",
-   "ru_d": "Во время Multishot и 1 с после — 20% вампиризма атак по героям",
-   "en_d": "During Multishot and for 1 s after — 20% lifesteal on attacks against heroes"
+   "mods": "arrow_width:+12",
+   "ru": "Плотный залп",
+   "en": "Tight Volley",
+   "ru_d": "+12 к ширине стрел Multishot. С легендаркой последний залп получает ещё +10 к ширине стрел.",
+   "en_d": "+12 Multishot arrow width. With the legend, the final volley gains another 10 arrow width."
   },
   {
    "id": "drow_p_hunter",
    "r": "purple",
    "branch": "E",
    "ab": "drow_ranger_multishot",
-   "fx": [
-    {
-     "t": "kill",
-     "by": "win",
-     "win": 3,
-     "cdpct": 60
-    }
-   ],
-   "ru": "Охотник",
-   "en": "Hunter",
-   "ru_d": "Убийство героя в течение 3 с после Multishot снимает 60% его перезарядки",
-   "en_d": "A hero kill within 3 s after Multishot removes 60% of its cooldown"
+   "mods": "arrow_speed:+250",
+   "ru": "Стремительные стрелы",
+   "en": "Swift Arrows",
+   "ru_d": "+250 к скорости стрел Multishot. С легендаркой последний залп получает ещё +150 к скорости стрел.",
+   "en_d": "+250 Multishot arrow speed. With the legend, the final volley gains another 150 arrow speed."
   },
   {
    "id": "drow_p_precise",
    "r": "purple",
    "branch": "R",
    "ab": "drow_ranger_marksmanship",
-   "fx": [
-    {
-     "t": "crit",
-     "chance": 15,
-     "mult": 160,
-     "heroOnly": 1
-    }
-   ],
+   "mods": "bonus_damage:+15",
    "ru": "Точный выстрел",
    "en": "Precise Shot",
-   "ru_d": "15% шанс нанести по герою критический удар 160%",
-   "en_d": "15% chance to deal a 160% critical strike to heroes"
+   "ru_d": "+15 к урону срабатывания Marksmanship. С легендаркой сектор открыт на 0,3 с дольше.",
+   "en_d": "+15 Marksmanship proc damage. With the legend, the sector stays open 0.3s longer."
   },
   {
    "id": "drow_p_range",
@@ -150,14 +87,14 @@
     {
      "t": "passive",
      "props": {
-      "range": 100
+      "range": 65
      }
     }
    ],
-   "ru": "Дальнобойность",
-   "en": "Long Range",
-   "ru_d": "+100 дальности атаки, пока изучен Marksmanship",
-   "en_d": "+100 attack range while Marksmanship is learned"
+   "ru": "Боковой шаг",
+   "en": "Sidestep",
+   "ru_d": "С изученной Marksmanship +65 дальности атаки. С легендаркой выстрел засчитывается в радиусе 76 от центра сектора вместо 56.",
+   "en_d": "+65 attack range with Marksmanship learned. With the legend, shots count within 76 of the sector center instead of 56."
   },
   {
    "id": "drow_l_blizzard",
@@ -166,8 +103,8 @@
    "ab": "drow_ranger_frost_arrows",
    "ru": "Ледяные тиски",
    "en": "Ice Vise",
-   "ru_d": "Морозная стрела создаёт за героем гребень на 3 с. Следующая толкает его на 190. Удар о гребень от стрелы или Gust наносит 240 магического урона и оглушает на 0,8 с вместо корней. Перерыв 6 с.",
-   "en_d": "Frost Arrows raises a ridge behind a hero for 3s. The next arrow pushes them 190. Hitting the ridge from this push or Gust deals 240 magic damage and stuns for 0.8s instead of rooting. 6s cooldown.",
+   "ru_d": "Морозная стрела создаёт за героем гребень на 3 с. Следующая толкает его на 190. Удар о гребень от стрелы или Gust наносит 240 магического урона и оглушает на 0,8 с. Перерыв 6 с.",
+   "en_d": "Frost Arrows raises a ridge behind a hero for 3s. The next arrow pushes them 190. Hitting the ridge from this push or Gust deals 240 magic damage and stuns for 0.8s. 6s cooldown.",
    "ru_aw": "Пробуждение: 360 урона.",
    "en_aw": "Awakening: 360 damage.",
    "code": true

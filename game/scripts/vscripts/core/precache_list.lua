@@ -71,7 +71,6 @@ ____exports.PRECACHE_PARTICLES = {
     "particles/units/heroes/hero_sven/sven_warcry_buff.vpcf",
     "particles/units/heroes/hero_techies/techies_land_mine_explode.vpcf",
     "particles/units/heroes/hero_tidehunter/tidehunter_gush_splash.vpcf",
-    "particles/units/heroes/hero_ursa/ursa_earthshock.vpcf",
     "particles/units/heroes/hero_viper/viper_nethertoxin.vpcf",
     "particles/units/heroes/hero_weaver/weaver_timelapse.vpcf",
     "particles/units/heroes/hero_windrunner/windrunner_spell_powershot.vpcf",

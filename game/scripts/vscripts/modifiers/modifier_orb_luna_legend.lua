@@ -315,15 +315,16 @@ function LunaLegends.prototype.OnTakeDamage(self, e)
         ward:SetMinimumGoldBounty(0)
         ward:SetMaximumGoldBounty(0)
         ward:AddNewModifier(h, a, "modifier_orb_luna_pin", {})
+        local duration = self:owned("luna_p_glare") and 3.6 or 3
         self.shadow = {
             target = u,
             ward = ward,
             hits = 0,
-            ends = t + 3,
+            ends = t + duration,
             skill = a,
             fx = mark(point, 65)
         }
-        self.shadow.cue = legendCue(h, "luna_q", point, 3)
+        self.shadow.cue = legendCue(h, "luna_q", point, duration)
         return
     end
     local o = self.orbit
@@ -368,7 +369,7 @@ function LunaLegends.prototype.OnTakeDamage(self, e)
         h,
         a,
         "modifier_orb_luna_rend",
-        {duration = 4 * (1 - u:GetStatusResistance())}
+        {duration = (self:owned("luna_p_thirdmoon") and 5 or 4) * (1 - u:GetStatusResistance())}
     )
     strike(
         h,
@@ -430,7 +431,7 @@ function LunaLegends.prototype.OnAttackLanded(self, e)
             h,
             s.target,
             s.skill,
-            damage * (self:awake() and 1 or 0.75)
+            damage * ((self:awake() and 1 or 0.75) + (self:owned("luna_p_flash") and 0.1 or 0))
         )
         h:EmitSound("Hero_Luna.MoonGlaive.Impact")
         local ____s_12, ____hits_13 = s, "hits"
@@ -490,7 +491,12 @@ function LunaLegends.prototype.play(self, h, g, t)
         if u:IsAttackImmune() then
             return
         end
-        strike(h, u, g.skill, g.damage * (0.2 + 0.4 * g.index))
+        strike(
+            h,
+            u,
+            g.skill,
+            g.damage * (0.2 + 0.4 * g.index + (self:owned("luna_p_sharp") and 0.1 or 0))
+        )
         u:EmitSound("Hero_Luna.MoonGlaive.Impact")
         if g.index < 3 and enemy(h, u) then
             self:launch(
@@ -503,7 +509,7 @@ function LunaLegends.prototype.play(self, h, g, t)
         end
         return
     end
-    if t > g.at + (self:awake() and 0.65 or 0.45) then
+    if t > g.at + (self:awake() and 0.65 or 0.45) + (self:owned("luna_p_bounce") and 0.15 or 0) then
         self:dropRally()
         return
     end
@@ -629,7 +635,7 @@ function LunaLegends.prototype.OnAttack(self, e)
     if t < self.leapReady or t >= r.ends or not enemy(h, u) or not self:inArea(h, r) then
         return
     end
-    self.leapReady = t + 1.5
+    self.leapReady = t + (self:owned("luna_p_night") and 1.2 or 1.5)
     self.leap = {
         target = u,
         skill = r.skill,
@@ -637,7 +643,7 @@ function LunaLegends.prototype.OnAttack(self, e)
         start = t,
         at = t + 0.23,
         fx = mark(from, 48),
-        damage = h:GetAverageTrueAttackDamage(u) * (self:awake() and 1.5 or 1)
+        damage = h:GetAverageTrueAttackDamage(u) * ((self:awake() and 1.5 or 1) + (self:owned("luna_p_harvest") and 0.25 or 0))
     }
     self.leap.cue = legendCue(h, "luna_r", from, 0.3)
 end
@@ -672,7 +678,7 @@ function LunaLegends.prototype.OnIntervalThink(self)
             o.unit:GetAbsOrigin()
         ) - o.radius) > 100 then
             o.outside = o.outside or t
-            if not valid or t - o.outside >= 0.4 then
+            if not valid or t - o.outside >= (self:owned("luna_p_guard") and 0.65 or 0.4) then
                 clear(o.fx)
                 o.unit = nil
                 o.fx = nil

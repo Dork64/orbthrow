@@ -16,7 +16,9 @@ function unit(team:number,x:number){
 }
 function fixture(gather=false,awake=false){
     const h=unit(2,0),u=unit(3,500),m=new C();
-    m.GetParent=()=>h;m.bonuses=()=>({awake});m.owns=(key:string)=>key.startsWith("bs_l_")||gather;
+    const code:Record<string,number>={};
+    for(const o of data.orbs)if(o.r==="legend"||(gather&&o.id==="bs_m_gather"))code[o.id]=1;
+    m.GetParent=()=>h;m.bonuses=()=>({awake,code});
     vi.stubGlobal("FindUnitsInRadius",()=>[u]);
     const r={GetAbilityName:()=>"bloodseeker_rupture"};
     return {h,u,m,r,tick(t:number){time=t;m.OnIntervalThink();},
@@ -70,6 +72,12 @@ it("W shares the 300 distance budget with Call of Blood",()=>{
     const f=fixture(true);f.u.p=point(-500);f.rite();f.tick(0.5);f.u.p=point(-200);f.tick(2.3);
     expect(f.u.AddNewModifier).toHaveBeenCalledTimes(1);
     expect(f.u.AddNewModifier).toHaveBeenCalledWith(f.h,undefined,"modifier_knockback",expect.objectContaining({knockback_distance:300}));
+});
+it("W spends only the remaining pull distance after a partial gather",()=>{
+    const f=fixture(true);f.u.p=point(-250);f.rite();f.tick(0.5);
+    f.u.p=point(-400);f.tick(2);f.tick(2.01);
+    expect(f.u.AddNewModifier.mock.calls.map((c:any)=>c[3].knockback_distance)).toEqual([200,100]);
+    expect(ApplyDamage).not.toHaveBeenCalled();
 });
 it("E does not leap automatically or through roots",()=>{
     const f=fixture();f.order();f.tick(1.8);f.tick(3.4);f.order();f.h.root=true;f.tick(3.6);

@@ -1,6 +1,8 @@
 import {describe,it,expect,vi,beforeAll,beforeEach,afterAll} from "vitest";
 import drow from "../data/orbs/heroes/drow_ranger.json";
 import luna from "../data/orbs/heroes/luna.json";
+const stats=vi.hoisted(()=>({code:{} as Record<string,number>,awake:false}));
+vi.mock("../src/vscripts/core/orbstore",()=>({bonusesOf:()=>stats}));
 vi.mock("../src/vscripts/lib/registry",()=>({registerModifier:(_:string,c:unknown)=>c}));
 vi.mock("../src/vscripts/core/legend_cue",()=>({legendCue:vi.fn()}));
 let D:any,L:any,t:number;
@@ -19,17 +21,19 @@ function unit(x:number,team=2){
         CanEntityBeSeenByMyTeam:()=>true,HasScepter:()=>false,GetIdealSpeed:()=>350,SetDayTimeVisionRange:vi.fn(),
         SetNightTimeVisionRange:vi.fn(),SetModelScale:vi.fn(),SetDeathXP:vi.fn(),SetMinimumGoldBounty:vi.fn(),SetMaximumGoldBounty:vi.fn()};
 }
-function fixture(l=false){
+function fixture(l=false,branches="QWER"){
     const m=l?new L():new D(),h:any=unit(0,1),u=unit(600),ward=unit(380),others=[u];
     const skills:any={};
+    stats.code={};
     for(const o of (l?luna:drow).orbs.filter(o=>o.r==="legend")){
+        if(branches.includes(o.branch))stats.code[o.id]=1;
         skills[o.branch]={GetAbilityName:()=>o.ab,GetLevel:()=>1,GetCastPoint:()=>0.1,GetChannelTime:()=>1.75,
             GetSpecialValueFor:(k:string)=>vals[k],GetLevelSpecialValueNoOverride:(k:string)=>vals[k],
             GetAutoCastState:()=>true,IsOwnersManaEnough:()=>true,GetCursorPosition:()=>p(800),GetCursorTarget:()=>undefined};
     }
     h.FindAbilityByName=(n:string)=>Object.values(skills).find((s:any)=>s.GetAbilityName()===n);
     h.GetAttackTarget=()=>u;h.GetCurrentActiveAbility=()=>skills.E;
-    m.GetParent=()=>h;m.owned=()=>true;m.awake=()=>false;
+    h.GetPlayerOwnerID=()=>0;m.GetParent=()=>h;
     vi.stubGlobal("FindUnitsInRadius",(_:number,c:any,_a:any,r:number)=>others.filter(v=>Math.hypot(v.pos.x-c.x,v.pos.y-c.y)<=r));
     vi.stubGlobal("CreateUnitByName",vi.fn(()=>ward));
     const attack={attacker:h,target:u,record:1,original_damage:100};
@@ -55,6 +59,13 @@ beforeEach(()=>{
 });
 afterAll(()=>vi.unstubAllGlobals());
 describe("Drow Ranger",()=>{
+    it("Gust без легендарной Q отражает удар, но не создаёт ледяной гребень",()=>{
+        const {m,u,attack,tick,cast}=fixture(false,"W");
+        m.OnAttack(attack);m.OnAttackLanded(attack);cast("W");
+        expect(m.GetModifierTotal_ConstantBlock({attacker:u,damage:650,original_damage:700,damage_category:1})).toBe(650);
+        u.pos=p(760);tick(10.2);tick(10.5);
+        expect(damage.mock.calls.map(c=>c[0].damage)).toEqual([400]);
+    });
     it.each([0,200])("Q проверяет поперечный уход %i и единственную попытку",y=>{
         const {m,u,attack,tick}=fixture();
         for(let i=0;i<3;i++){m.OnAttack(attack);m.OnAttackLanded(attack);}
@@ -101,6 +112,11 @@ describe("Drow Ranger",()=>{
     });
 });
 describe("Luna",()=>{
+    it("С одной W обычный Lucent Beam не создаёт тень",()=>{
+        const {u,cast,hit}=fixture(true,"W");
+        cast("Q",u);hit("Q");
+        expect(CreateUnitByName).not.toHaveBeenCalled();
+    });
     it("Q игнорирует лучи Eclipse, тень принимает только два попадания",()=>{
         const {m,ward,attack,u,hit,cast}=fixture(true);hit("Q");expect(m.shadow).toBeUndefined();
         cast("Q",u);hit("Q");for(let i=0;i<3;i++)m.OnAttackLanded({...attack,target:ward});

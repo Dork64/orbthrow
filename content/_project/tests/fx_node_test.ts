@@ -56,6 +56,20 @@ describe("данные сфер героев", () => {
         expect(UPGRADE_DEFS.some(o => o.hero === "*" && o.rarity === "purple")).toBe(true);
     });
     it("у каждой сферы-кода есть эффект или изменение значений", () => {
+        const links = readFileSync("src/vscripts/lib/links.ts", "utf8");
+        const equip = readFileSync("src/vscripts/game/orbs.ts", "utf8");
+        const implementations = new Map<string, string>();
+        function heroModifier(hero: string, id: string): boolean {
+            const name = "modifier_orb_" + hero.replace(/^npc_dota_hero_/, "") + "_legend";
+            if (!implementations.has(name)) {
+                if (!links.includes(`["${name}", "modifiers/${name}"]`)) return false;
+                if (!equip.includes(`AddNewModifier(h, undefined, "${name}"`)) return false;
+                const source = readFileSync("src/vscripts/modifiers/" + name + ".ts", "utf8");
+                if (!source.includes(`registerModifier("${name}",`)) return false;
+                implementations.set(name, source);
+            }
+            return implementations.get(name)!.includes(`"${id}"`);
+        }
         for (const u of UPGRADE_DEFS) {
             if (u.hero === "*" || u.rarity === "blue") continue;
             const ok = u.cd > 0 || fxOfOrb(u.id).length > 0 || u.mods.length > 0 || (u.awmods ?? []).length > 0 ||
@@ -66,7 +80,8 @@ describe("данные сфер героев", () => {
                     "ogre_l_fireblast", "ogre_l_ignite", "ogre_l_bloodlust", "ogre_l_multicast",
                     "necro_l_garden", "necro_l_breathcycle", "necro_l_lastcircle", "necro_l_testament",
                     "pudge_p_glutton", "pudge_p_chew", "pudge_p_bulk", "sven_p_untamed", "sven_p_eternal"].includes(u.id) ||
-                ["axe_", "jugg_"].some(p => u.id.startsWith(p));
+                ["axe_", "jugg_"].some(p => u.id.startsWith(p)) ||
+                (u.code === true && heroModifier(u.hero, u.id));
             expect([u.id, ok]).toEqual([u.id, true]);
         }
     });

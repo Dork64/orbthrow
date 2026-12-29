@@ -6,42 +6,22 @@
    "r": "purple",
    "branch": "Q",
    "ab": "luna_lucent_beam",
-   "fx": [
-    {
-     "t": "hit",
-     "by": "ab",
-     "debuff": {
-      "props": {
-       "mr": -10
-      },
-      "dur": 4
-     }
-    }
-   ],
+   "mods": "stun_duration:+0.15",
    "ru": "Лунный блик",
    "en": "Moon Glare",
-   "ru_d": "Lucent Beam снижает сопротивление магии врагов на 10% на 4 с",
-   "en_d": "Lucent Beam reduces enemies' magic resistance by 10% for 4 s"
+   "ru_d": "Lucent Beam оглушает на 0,15 с дольше. С легендаркой тень остаётся на 3,6 с вместо 3 с.",
+   "en_d": "Lucent Beam stuns for 0.15s longer. With the legend, the shadow lasts 3.6s instead of 3s."
   },
   {
    "id": "luna_p_flash",
    "r": "purple",
    "branch": "Q",
    "ab": "luna_lucent_beam",
-   "fx": [
-    {
-     "t": "hit",
-     "by": "ab",
-     "splash": {
-      "radius": 300,
-      "pct": 50
-     }
-    }
-   ],
+   "mods": "beam_damage:+40",
    "ru": "Лунная вспышка",
    "en": "Moon Flash",
-   "ru_d": "Lucent Beam задевает врагов в 300 вокруг цели (50% урона)",
-   "en_d": "Lucent Beam also hits enemies within 300 of the target (50% damage)"
+   "ru_d": "+40 урона Lucent Beam. С легендаркой каждый удар по тени передаёт ещё 10% урона атаки.",
+   "en_d": "+40 Lucent Beam damage. With the legend, each shadow hit transfers an additional 10% of attack damage."
   },
   {
    "id": "luna_p_guard",
@@ -53,38 +33,25 @@
      "t": "buff",
      "dur": "rotating_glaives_duration",
      "props": {
-      "armor": 8
+      "armor": 5
      }
     }
    ],
    "ru": "Лунная стража",
    "en": "Moon Guard",
-   "ru_d": "Lunar Orbit дает Луне +8 брони на время действия",
-   "en_d": "Lunar Orbit grants Luna +8 armor for its duration"
+   "ru_d": "Во время Lunar Orbit +5 брони. С легендаркой счёт касаний сбрасывается через 0,65 с вне кольца вместо 0,4 с.",
+   "en_d": "+5 armor during Lunar Orbit. With the legend, contacts reset after 0.65s outside the ring instead of 0.4s."
   },
   {
    "id": "luna_p_thirdmoon",
    "r": "purple",
    "branch": "W",
    "ab": "luna_lunar_orbit",
-   "fx": [
-    {
-     "t": "hit",
-     "by": "attack",
-     "win": "rotating_glaives_duration",
-     "heroOnly": 1,
-     "every": 3,
-     "icd": 1,
-     "extra": {
-      "flat": 60,
-      "type": "magic"
-     }
-    }
-   ],
-   "ru": "Третья луна",
-   "en": "Third Moon",
-   "ru_d": "Во время Lunar Orbit каждая 3-я атака по одному герою наносит ещё 60 магического урона; не чаще раза в секунду по цели",
-   "en_d": "During Lunar Orbit every third attack on the same hero deals 60 extra magic damage; at most once per second per target"
+   "mods": "rotating_glaives_collision_damage:+5",
+   "ru": "Зазубрины",
+   "en": "Serrated Edge",
+   "ru_d": "Касание Lunar Orbit наносит ещё 5% урона атаки. С легендаркой снижение брони длится 5 с вместо 4 с.",
+   "en_d": "Lunar Orbit contacts deal an additional 5% of attack damage. With the legend, armor reduction lasts 5s instead of 4s."
   },
   {
    "id": "luna_p_sharp",
@@ -94,27 +61,33 @@
    "fx": [
     {
      "t": "passive",
-     "perlvl": 1,
      "props": {
-      "as": 10
+      "as": 25
      }
     }
    ],
    "ru": "Острые глефы",
    "en": "Sharp Glaives",
-   "ru_d": "+10 скорости атаки за каждый уровень Moon Glaive",
-   "en_d": "+10 attack speed per Moon Glaive level"
+   "ru_d": "С изученной Moon Glaives +25 скорости атаки. С легендаркой каждый возврат наносит ещё 10% урона атаки.",
+   "en_d": "+25 attack speed with Moon Glaives learned. With the legend, each return deals an additional 10% of attack damage."
   },
   {
    "id": "luna_p_bounce",
    "r": "purple",
    "branch": "E",
    "ab": "luna_moon_glaive",
-   "mods": "bounces:+2",
-   "ru": "Лишний отскок",
-   "en": "Extra Bounce",
-   "ru_d": "Moon Glaive отскакивает на 2 раза больше",
-   "en_d": "Moon Glaive bounces 2 more times"
+   "fx": [
+    {
+     "t": "passive",
+     "props": {
+      "range": 50
+     }
+    }
+   ],
+   "ru": "Дальний приём",
+   "en": "Long Catch",
+   "ru_d": "С изученной Moon Glaives +50 дальности атаки. С легендаркой на ловлю каждой глефы даётся ещё 0,15 с.",
+   "en_d": "+50 attack range with Moon Glaives learned. With the legend, each catch window lasts 0.15s longer."
   },
   {
    "id": "luna_p_night",
@@ -126,15 +99,14 @@
      "t": "buff",
      "dur": "AbilityDuration",
      "props": {
-      "ms": 25,
-      "evasion": 25
+      "ms": 15
      }
     }
    ],
    "ru": "Ночная охотница",
    "en": "Night Huntress",
-   "ru_d": "Во время Eclipse +25% скорости бега и +25% уклонения",
-   "en_d": "During Eclipse +25% movement speed and +25% evasion"
+   "ru_d": "Во время Eclipse +15% скорости передвижения. С легендаркой призрак прыгает раз в 1,2 с вместо 1,5 с.",
+   "en_d": "+15% movement speed during Eclipse. With the legend, the ghost can leap every 1.2s instead of 1.5s."
   },
   {
    "id": "luna_p_harvest",
@@ -143,16 +115,17 @@
    "ab": "luna_eclipse",
    "fx": [
     {
-     "t": "kill",
-     "by": "win",
-     "win": "AbilityDuration",
-     "heal": 25
+     "t": "buff",
+     "dur": "AbilityDuration",
+     "props": {
+      "ls": 18
+     }
     }
    ],
    "ru": "Лунная жатва",
    "en": "Moon Harvest",
-   "ru_d": "Убийство героя во время Eclipse лечит на 25% здоровья",
-   "en_d": "A hero kill during Eclipse heals 25% of max health"
+   "ru_d": "Во время Eclipse атаки по героям дают 18% вампиризма. С легендаркой прыжок призрака наносит ещё 25% урона атаки.",
+   "en_d": "18% lifesteal on attacks against heroes during Eclipse. With the legend, the ghost leap deals an additional 25% of attack damage."
   },
   {
    "id": "luna_l_beam",

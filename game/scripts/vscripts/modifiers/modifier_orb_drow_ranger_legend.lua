@@ -174,7 +174,7 @@ function DrowLegends.prototype.onArc(self, h)
     return not not a and now() < a["until"] and distance(
         h:GetAbsOrigin(),
         a.point
-    ) <= 56 and enemy(h, a.target) and self:enabled(h, a.target)
+    ) <= (self:owned("drow_p_range") and 76 or 56) and enemy(h, a.target) and self:enabled(h, a.target)
 end
 function DrowLegends.prototype.GetModifierOverrideAbilitySpecial(self, e)
     if not IsServer() or not e.ability then
@@ -216,12 +216,13 @@ function DrowLegends.prototype.OnAbilityExecuted(self, e)
         if not self:owned(shield) then
             return
         end
-        self.guard = {axis = axis, ["until"] = t + 0.5, skill = a}
+        local window = self:owned("drow_p_gale") and 0.7 or 0.5
+        self.guard = {axis = axis, ["until"] = t + window, skill = a}
         legendCue(
             h,
             "drow_ranger_w",
             move(p, axis, 90),
-            0.5
+            window
         )
         for ____, u in ipairs(nearby(h, p, 275)) do
             do
@@ -285,7 +286,7 @@ function DrowLegends.prototype.reflect(self, u, raw)
         damage = math.min(
             self:awake() and 550 or 400,
             100 + raw
-        ),
+        ) + (self:owned("drow_p_silent") and 50 or 0),
         fx = mark(from, 22)
     }
     self.guard = nil
@@ -377,7 +378,7 @@ function DrowLegends.prototype.OnAttack(self, e)
                     point = point,
                     side = side,
                     target = u,
-                    ["until"] = now() + (self:awake() and 2 or 1.5),
+                    ["until"] = now() + (self:awake() and 2 or 1.5) + (self:owned("drow_p_precise") and 0.3 or 0),
                     fx = __TS__ArrayMap(
                         {-35, 0, 35},
                         function(____, n) return mark(
@@ -423,7 +424,13 @@ function DrowLegends.prototype.OnAttackLanded(self, e)
             ["until"] = now() + 3,
             skill = q,
             marks = __TS__ArrayMap(
-                {-90, 0, 90},
+                self:owned("drow_p_chill") and ({
+                    -140,
+                    -70,
+                    0,
+                    70,
+                    140
+                }) or ({-90, 0, 90}),
                 function(____, n) return mark(
                     move(
                         point,
@@ -494,8 +501,8 @@ function DrowLegends.prototype.volley(self, h, t)
             "arrow_range_multiplier",
             skill:GetLevel() - 1
         ),
-        speed = skill:GetSpecialValueFor("arrow_speed"),
-        width = skill:GetSpecialValueFor("arrow_width"),
+        speed = skill:GetSpecialValueFor("arrow_speed") + (last and self:owned("drow_p_hunter") and 150 or 0),
+        width = skill:GetSpecialValueFor("arrow_width") + (last and self:owned("drow_p_hunt") and 10 or 0),
         damage = h:GetAverageTrueAttackDamage(h) * skill:GetSpecialValueFor("arrow_damage_pct") / 100
     }
     h:EmitSound("Hero_DrowRanger.Attack")
@@ -587,22 +594,20 @@ function DrowLegends.prototype.checkRidge(self, h, t)
     end
     local p = u:GetAbsOrigin()
     local delta = Vector(p.x - r.point.x, p.y - r.point.y, 0)
-    if math.abs(dot(delta, r.axis)) > 40 or math.abs(dot(
+    local wide = self:owned("drow_p_chill")
+    if math.abs(dot(delta, r.axis)) > (wide and 55 or 40) or math.abs(dot(
         delta,
         turn(r.axis, math.pi / 2)
-    )) > 130 then
+    )) > (wide and 180 or 130) then
         return
     end
     self:clearRidge()
-    local grip = u:FindModifierByNameAndCaster("modifier_orb_fx_drow_p_grip_1", h)
-    if grip then
-        grip:Destroy()
-    end
+    local stun = self:owned("drow_p_grip") and 1.15 or 0.8
     u:AddNewModifier(
         h,
         r.skill,
         "modifier_stunned",
-        {duration = 0.8 * (1 - u:GetStatusResistance())}
+        {duration = stun * (1 - u:GetStatusResistance())}
     )
     u:EmitSound("Hero_Crystal.CrystalNova")
     ApplyDamage({

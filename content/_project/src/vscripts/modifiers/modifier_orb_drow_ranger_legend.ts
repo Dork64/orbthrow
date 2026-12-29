@@ -74,7 +74,7 @@ export class DrowLegends extends ModBase {
     GetPriority(){return ModifierPriority.SUPER_ULTRA;}
     private onArc(h:CDOTA_BaseNPC){
         const a=this.arc;
-        return !!a && now()<a.until && distance(h.GetAbsOrigin(),a.point)<=56 && enemy(h,a.target) && this.enabled(h,a.target);
+        return !!a && now()<a.until && distance(h.GetAbsOrigin(),a.point)<=(this.owned("drow_p_range")?76:56) && enemy(h,a.target) && this.enabled(h,a.target);
     }
     GetModifierOverrideAbilitySpecial(e:ModifierOverrideAbilitySpecialEvent):0|1 {
         if(!IsServer()||!e.ability)return 0;
@@ -96,8 +96,9 @@ export class DrowLegends extends ModBase {
         if(name===W){
             this.gustUntil=t+1.3;
             if(!this.owned(shield))return;
-            this.guard={axis,until:t+0.5,skill:a};
-            legendCue(h,"drow_ranger_w",move(p,axis,90),0.5);
+            const window=this.owned("drow_p_gale")?0.7:0.5;
+            this.guard={axis,until:t+window,skill:a};
+            legendCue(h,"drow_ranger_w",move(p,axis,90),window);
             for(const u of nearby(h,p,275)){
                 if(!enemy(h,u)||dot(axis,dir(p,u.GetAbsOrigin()))<0)continue;
                 if(u.IsAttacking())u.Interrupt();
@@ -117,7 +118,7 @@ export class DrowLegends extends ModBase {
         const h=this.GetParent(),from=h.GetAbsOrigin(),start=now();
         clear(this.counter?.fx);
         this.counter={target:u,start,from,at:start+distance(from,u.GetAbsOrigin())/1600,skill:this.guard.skill,
-            damage:Math.min(this.awake()?550:400,100+raw),fx:mark(from,22)};
+            damage:Math.min(this.awake()?550:400,100+raw)+(this.owned("drow_p_silent")?50:0),fx:mark(from,22)};
         this.guard=undefined;
         h.EmitSound("Hero_DrowRanger.Attack");
     }
@@ -158,7 +159,7 @@ export class DrowLegends extends ModBase {
         for(let i=0;i<2;i++){
             const point=move(p,turn(axis,side*Math.PI/2),120);
             if(GridNav.IsTraversable(point)&&!GridNav.IsBlocked(point)){
-                this.arc={point,side,target:u,until:now()+(this.awake()?2:1.5),
+                this.arc={point,side,target:u,until:now()+(this.awake()?2:1.5)+(this.owned("drow_p_precise")?0.3:0),
                     fx:[-35,0,35].map(n=>mark(move(point,axis,n),27))};
                 break;
             }
@@ -176,7 +177,7 @@ export class DrowLegends extends ModBase {
             const point=move(p,axis,160);
             this.ready=now()+6;
             this.ridge={point,axis,unit:u,until:now()+3,skill:q,
-                marks:[-90,0,90].map(n=>mark(move(point,turn(axis,Math.PI/2),n),42))};
+                marks:(this.owned("drow_p_chill")?[-140,-70,0,70,140]:[-90,0,90]).map(n=>mark(move(point,turn(axis,Math.PI/2),n),42))};
             this.ridge.cue=legendCue(h,"drow_ranger_q",point,3);
             h.EmitSound("Hero_DrowRanger.FrostArrows");
         } else if(r&&r.unit===u&&!r.attempt&&now()<r.until){
@@ -199,7 +200,8 @@ export class DrowLegends extends ModBase {
         this.waves.push({origin,axis:c.axis,last,count,angle,skill,arrows,start:t,hits:new Set(),
             range:skill.GetLevelSpecialValueNoOverride("arrow_range_base",skill.GetLevel()-1)+
                 h.Script_GetAttackRange()*skill.GetLevelSpecialValueNoOverride("arrow_range_multiplier",skill.GetLevel()-1),
-            speed:skill.GetSpecialValueFor("arrow_speed"),width:skill.GetSpecialValueFor("arrow_width"),
+            speed:skill.GetSpecialValueFor("arrow_speed")+(last&&this.owned("drow_p_hunter")?150:0),
+            width:skill.GetSpecialValueFor("arrow_width")+(last&&this.owned("drow_p_hunt")?10:0),
             damage:h.GetAverageTrueAttackDamage(h)*skill.GetSpecialValueFor("arrow_damage_pct")/100});
         h.EmitSound("Hero_DrowRanger.Attack");
         c.next++;
@@ -241,11 +243,11 @@ export class DrowLegends extends ModBase {
         if(t>=r.until||!enemy(h,u)){this.clearRidge();return;}
         if(u.IsDebuffImmune()||(t>(r.attempt??-1)&&t>this.gustUntil&&!u.HasModifier("modifier_drow_ranger_wave_of_silence_knockback")))return;
         const p=u.GetAbsOrigin(),delta=Vector(p.x-r.point.x,p.y-r.point.y,0);
-        if(Math.abs(dot(delta,r.axis))>40||Math.abs(dot(delta,turn(r.axis,Math.PI/2)))>130)return;
+        const wide=this.owned("drow_p_chill");
+        if(Math.abs(dot(delta,r.axis))>(wide?55:40)||Math.abs(dot(delta,turn(r.axis,Math.PI/2)))>(wide?180:130))return;
         this.clearRidge();
-        const grip=u.FindModifierByNameAndCaster("modifier_orb_fx_drow_p_grip_1",h);
-        if(grip)grip.Destroy();
-        u.AddNewModifier(h,r.skill,"modifier_stunned",{duration:0.8*(1-u.GetStatusResistance())});
+        const stun=this.owned("drow_p_grip")?1.15:0.8;
+        u.AddNewModifier(h,r.skill,"modifier_stunned",{duration:stun*(1-u.GetStatusResistance())});
         u.EmitSound("Hero_Crystal.CrystalNova");
         ApplyDamage({attacker:h,victim:u,ability:r.skill,damage_type:DamageTypes.MAGICAL,damage:this.awake()?360:240});
     }

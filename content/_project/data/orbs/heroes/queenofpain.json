@@ -13,16 +13,17 @@
      "heroOnly": 1,
      "debuff": {
       "props": {
-       "mr": -8
+       "mr": -6,
+       "healred": 25
       },
-      "dur": 6
+      "dur": 4
      }
     }
    ],
    "ru": "Яд Королевы",
    "en": "Queen's Venom",
-   "ru_d": "Shadow Strike снижает сопротивление магии героя на 8% на 6 с. Разрыв нити наносит ещё 60 магического урона.",
-   "en_d": "Shadow Strike reduces a hero's magic resistance by 8% for 6 s. Snapping the thread deals 60 bonus magical damage."
+   "ru_d": "Shadow Strike на 4 с снижает сопротивление магии героя на 6% и лечение на 25%. С легендаркой разрыв нити наносит ещё 4% максимального здоровья цели магией, до 120.",
+   "en_d": "Shadow Strike reduces hero magic resistance by 6% and healing by 25% for 4s. Legendary thread snap deals 4% of target max health as bonus magical damage, capped at 120."
   },
   {
    "id": "qop_p_sip",
@@ -34,13 +35,13 @@
      "t": "hit",
      "by": "ab",
      "heroOnly": 1,
-     "heal": 30
+     "heal": 20
     }
    ],
    "ru": "Глоток крови",
    "en": "Blood Sip",
-   "ru_d": "Shadow Strike лечит на 30% урона по героям. Лечение шва срабатывает до 350.",
-   "en_d": "Shadow Strike heals for 30% of its damage to heroes. Close suture triggers within 350."
+   "ru_d": "Shadow Strike лечит на 20% урона по героям. С легендаркой шов лечит уже с 375 и даже при разрыве возвращает 30% урона мгновенных тиков.",
+   "en_d": "Shadow Strike heals for 20% of hero damage. Legendary stitch heals within 375 and even a snap heals for 30% of accelerated tick damage."
   },
   {
    "id": "qop_p_masquerade",
@@ -50,17 +51,17 @@
    "fx": [
     {
      "t": "buff",
-     "dur": 3,
+     "dur": 2.5,
      "props": {
-      "armor": 6,
-      "evasion": 25
+      "armor": 7,
+      "status": 15
      }
     }
    ],
    "ru": "Маскарад",
    "en": "Masquerade",
-   "ru_d": "После Blink: +6 брони и 25% уклонения на 3 с. Крыло ждёт атаку ещё 0,4 с.",
-   "en_d": "After Blink: +6 armor and 25% evasion for 3 s. The wing waits 0.4s longer."
+   "ru_d": "После Blink на 2,5 с +7 брони и +15% сопротивления эффектам. Легендарное крыло ждёт атаку 1,9 с вместо 1,4.",
+   "en_d": "After Blink gain 7 armor and 15% status resistance for 2.5s. Legendary wing waits 1.9s for an attack instead of 1.4s."
   },
   {
    "id": "qop_p_rush",
@@ -72,14 +73,15 @@
      "t": "buff",
      "dur": 3,
      "props": {
-      "ms": 25
+      "ms": 18,
+      "range": 100
      }
     }
    ],
    "ru": "Порыв",
    "en": "Rush",
-   "ru_d": "После Blink +25% скорости бега на 3 с. Режущая полоса шире на 40 с каждой стороны.",
-   "en_d": "After Blink +25% movement speed for 3 s. The cut extends 40 farther on each side."
+   "ru_d": "После Blink на 3 с +18% скорости бега и +100 дальности атаки. Легендарный разрез шире на 35 с каждой стороны и позволяет приземлиться на 75 дальше за героем.",
+   "en_d": "After Blink gain 18% move speed and 100 attack range for 3s. Legendary cut extends 35 on each side and allows landing 75 farther behind a hero."
   },
   {
    "id": "qop_p_echo",
@@ -91,13 +93,19 @@
      "t": "hit",
      "by": "ab",
      "heroOnly": 1,
-     "heal": 25
+     "heal": 18,
+     "debuff": {
+      "props": {
+       "as": -35
+      },
+      "dur": 2
+     }
     }
    ],
    "ru": "Эхо крика",
    "en": "Scream Echo",
-   "ru_d": "Scream of Pain лечит на 25% урона по героям. При поглощении крик охватывает ещё 125.",
-   "en_d": "Scream of Pain heals for 25% of its damage to heroes. Absorbing a hit adds 125 scream radius."
+   "ru_d": "Scream of Pain лечит на 18% урона по героям и снижает их скорость атаки на 35 на 2 с. После легендарного блока радиус крика растёт на 150.",
+   "en_d": "Scream of Pain heals for 18% of hero damage and reduces hero attack speed by 35 for 2s. Legendary block adds 150 scream radius."
   },
   {
    "id": "qop_p_haste",
@@ -109,18 +117,25 @@
      "t": "hit",
      "by": "ab",
      "heroOnly": 1,
+     "icd": 1,
      "cdr": {
       "abs": [
        "queenofpain_blink"
       ],
       "sec": 1
+     },
+     "debuff": {
+      "props": {
+       "ms": -20
+      },
+      "dur": 2
      }
     }
    ],
    "ru": "Ускорение",
    "en": "Haste",
-   "ru_d": "Каждый герой, задетый Scream of Pain, сокращает перезарядку Blink на 1 с. Поглощение сокращает перезарядку Blink ещё на 1 с.",
-   "en_d": "Each hero hit by Scream of Pain reduces Blink's cooldown by 1 s. Absorbing a hit removes another second from Blink."
+   "ru_d": "Попадание Scream of Pain по герою замедляет его на 20% на 2 с и сокращает перезарядку Blink на 1 с, раз в секунду на цель. Легендарный блок снимает ещё 1,5 с.",
+   "en_d": "Scream of Pain slows heroes by 20% for 2s and cuts Blink cooldown by 1s, once per target per second. Legendary block cuts another 1.5s."
   },
   {
    "id": "qop_p_deafen",
@@ -134,7 +149,8 @@
      "heroOnly": 1,
      "debuff": {
       "props": {
-       "ms": -30
+       "ms": -25,
+       "armor": -4
       },
       "dur": 3
      }
@@ -142,8 +158,8 @@
    ],
    "ru": "Оглушительный звук",
    "en": "Deafening",
-   "ru_d": "Sonic Wave замедляет героев на 30% на 3 с. Гребень шире на 40 с каждой стороны.",
-   "en_d": "Sonic Wave slows heroes by 30% for 3 s. The crest extends 40 farther on each side."
+   "ru_d": "Sonic Wave на 3 с снижает скорость героев на 25% и броню на 4. Легендарный гребень шире на 35 с каждой стороны, запас поворота увеличен на 15°.",
+   "en_d": "Sonic Wave reduces hero move speed by 25% and armor by 4 for 3s. Legendary crest extends 35 on each side and gains 15° of steering."
   },
   {
    "id": "qop_p_encore",
@@ -152,15 +168,16 @@
    "ab": "queenofpain_sonic_wave",
    "fx": [
     {
-     "t": "kill",
+     "t": "hit",
      "by": "ab",
-     "cdpct": 50
+     "heroOnly": 1,
+     "heal": 20
     }
    ],
    "ru": "На бис",
    "en": "Encore",
-   "ru_d": "Убийство героя Sonic Wave снимает половину ее перезарядки. Финальный удар сильнее на 15% урона волны.",
-   "en_d": "A hero kill with Sonic Wave removes half of its cooldown. The finisher adds 15% wave damage."
+   "ru_d": "Sonic Wave лечит на 20% урона по героям. Финал легендарного гребня наносит 50% урона волны вместо 35%, а по героям ниже половины здоровья — 60%.",
+   "en_d": "Sonic Wave heals for 20% of hero damage. Legendary crest finisher deals 50% of wave damage instead of 35%, or 60% against heroes below half health."
   },
   {
    "id": "qop_l_strike",

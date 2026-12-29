@@ -191,7 +191,7 @@ function QueenLegends.prototype.GetModifierOverrideAbilitySpecial(self, e)
 end
 function QueenLegends.prototype.GetModifierOverrideAbilitySpecialValue(self, e)
     if e.ability_special_value == "area_of_effect" and self.echo then
-        return self:value(e.ability, "area_of_effect") + 125
+        return self:value(e.ability, "area_of_effect") + 150
     end
     return e.ability_special_value == "distance" and 0.01 or 0
 end
@@ -276,7 +276,7 @@ function QueenLegends.prototype.OnAbilityFullyCast(self, e)
             last = now(),
             riding = true,
             angle = angle,
-            budget = (self:stats().awake and 85 or 55) * math.pi / 180,
+            budget = ((self:stats().awake and 85 or 55) + (self:has("qop_p_deafen") and 15 or 0)) * math.pi / 180,
             damage = self:value(a, "damage"),
             range = self:value(a, "distance"),
             width = self:value(a, "starting_aoe"),
@@ -341,7 +341,7 @@ function QueenLegends.prototype.stitch(self, t)
         1,
         Vector(q.x, q.y, q.z + 75)
     )
-    local near = d <= (self:has("qop_p_sip") and 350 or 300)
+    local near = d <= (self:has("qop_p_sip") and 375 or 300)
     if not near and d <= 800 then
         return true
     end
@@ -383,12 +383,18 @@ function QueenLegends.prototype.stitch(self, t)
     if near and live(h) then
         h:Heal(dealt, a)
     end
+    if not near and live(h) and self:has("qop_p_sip") then
+        h:Heal(dealt * 0.3, a)
+    end
     if not near and live(u) and self:has("qop_p_venom") then
         ApplyDamage({
             attacker = h,
             victim = u,
             ability = a,
-            damage = 60,
+            damage = math.min(
+                120,
+                u:GetMaxHealth() * 0.04
+            ),
             damage_type = DAMAGE_TYPE_MAGICAL
         })
     end
@@ -400,7 +406,7 @@ function QueenLegends.prototype.slice(self, a, p, q)
     if len < 1 then
         return
     end
-    local width = self:has("qop_p_rush") and 145 or 105
+    local width = self:has("qop_p_rush") and 140 or 105
     legendCue(h, "queenofpain_w", q, 0.5)
     for ____, sign in ipairs({-1, 1}) do
         local dx = sign * width * (p.y - q.y) / len
@@ -427,7 +433,7 @@ function QueenLegends.prototype.slice(self, a, p, q)
             local x = u:GetAbsOrigin()
             local along = ((x.x - p.x) * (q.x - p.x) + (x.y - p.y) * (q.y - p.y)) / len
             if along < 0 or along > len then
-                goto __continue70
+                goto __continue71
             end
             ApplyDamage({
                 attacker = h,
@@ -436,16 +442,16 @@ function QueenLegends.prototype.slice(self, a, p, q)
                 damage = h:GetAverageTrueAttackDamage(u),
                 damage_type = DAMAGE_TYPE_PHYSICAL
             })
-            if live(u) and real(u) and distance(q, x) <= (self:stats().awake and 400 or 250) then
+            if live(u) and real(u) and distance(q, x) <= (self:stats().awake and 400 or 250) + (self:has("qop_p_rush") and 75 or 0) then
                 u:AddNewModifier(
                     h,
                     a,
                     WING,
-                    {duration = self:has("qop_p_masquerade") and 1.8 or 1.4}
+                    {duration = self:has("qop_p_masquerade") and 1.9 or 1.4}
                 )
             end
         end
-        ::__continue70::
+        ::__continue71::
     end
 end
 function QueenLegends.prototype.GetModifierTotal_ConstantBlock(self, e)
@@ -477,7 +483,7 @@ function QueenLegends.prototype.scream(self)
     if b.source and self:has("qop_p_haste") then
         local w = h:FindAbilityByName(W)
         if w and w:GetCooldownTimeRemaining() > 0 then
-            local left = w:GetCooldownTimeRemaining() - 1
+            local left = w:GetCooldownTimeRemaining() - 1.5
             w:EndCooldown()
             if left > 0 then
                 w:StartCooldown(left)
@@ -539,20 +545,21 @@ function QueenLegends.prototype.ride(self, w)
         local ____end = ____value[2]
         do
             if t < ____end then
-                goto __continue91
+                goto __continue92
             end
             w.finish:delete(u)
             if enemy(h, u) then
+                local scale = self:has("qop_p_encore") and (real(u) and u:GetHealth() < u:GetMaxHealth() / 2 and 0.6 or 0.5) or 0.35
                 ApplyDamage({
                     attacker = h,
                     victim = u,
                     ability = w.skill,
-                    damage = w.damage * (self:has("qop_p_encore") and 0.5 or 0.35),
+                    damage = w.damage * scale,
                     damage_type = DAMAGE_TYPE_PURE
                 })
             end
         end
-        ::__continue91::
+        ::__continue92::
     end
     if w.done then
         if w.finish.size == 0 then
@@ -617,13 +624,13 @@ function QueenLegends.prototype.ride(self, w)
     for ____, u in ipairs(units) do
         do
             if w.hit:has(u) then
-                goto __continue101
+                goto __continue102
             end
             local q = u:GetAbsOrigin()
             local side = (q.y - p.y) * x - (q.x - p.x) * y
             local along = (q.x - p.x) * x + (q.y - p.y) * y
             if math.abs(side) > width or along < -32 or along > distance(p, w.pos) + 32 then
-                goto __continue101
+                goto __continue102
             end
             w.hit:add(u)
             ApplyDamage({
@@ -634,9 +641,9 @@ function QueenLegends.prototype.ride(self, w)
                 damage_type = DAMAGE_TYPE_PURE
             })
             if not live(u) then
-                goto __continue101
+                goto __continue102
             end
-            local center = math.abs(side) <= 95 + (self:has("qop_p_deafen") and 40 or 0)
+            local center = math.abs(side) <= 95 + (self:has("qop_p_deafen") and 35 or 0)
             local sign = side < 0 and -1 or 1
             local origin = center and point(q, -100 * x, -100 * y) or point(q, sign * y * 100, -sign * x * 100)
             local duration = center and 0.32 or w.skill:GetSpecialValueFor("knockback_duration")
@@ -659,7 +666,7 @@ function QueenLegends.prototype.ride(self, w)
                 w.finish:set(u, t + duration)
             end
         end
-        ::__continue101::
+        ::__continue102::
     end
     if t >= w.start + 0.95 then
         self:dismount(w)

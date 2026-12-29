@@ -99,7 +99,7 @@ export class QueenLegends extends ModBase {
         return 0;
     }
     GetModifierOverrideAbilitySpecialValue(e:ModifierOverrideAbilitySpecialEvent){
-        if(e.ability_special_value==="area_of_effect"&&this.echo)return this.value(e.ability,"area_of_effect")+125;
+        if(e.ability_special_value==="area_of_effect"&&this.echo)return this.value(e.ability,"area_of_effect")+150;
         return e.ability_special_value==="distance"?0.01:0;
     }
     private value(a:CDOTABaseAbility,k:string){
@@ -134,7 +134,7 @@ export class QueenLegends extends ModBase {
         if(n===R&&this.has("qop_l_wave")){
             this.closeWave();
             const aim=a.GetCursorPosition(),angle=Math.atan2(aim.y-p.y,aim.x-p.x);
-            this.wave={skill:a,pos:p,start:now(),last:now(),riding:true,angle,budget:(this.stats().awake?85:55)*Math.PI/180,
+            this.wave={skill:a,pos:p,start:now(),last:now(),riding:true,angle,budget:((this.stats().awake?85:55)+(this.has("qop_p_deafen")?15:0))*Math.PI/180,
                 damage:this.value(a,"damage"),range:this.value(a,"distance"),width:this.value(a,"starting_aoe"),endWidth:this.value(a,"final_aoe"),
                 hit:new Set(),finish:new Map(),fx:beam(p,p),done:false};
             legendCue(h,"queenofpain_r",p,0.95);
@@ -154,7 +154,7 @@ export class QueenLegends extends ModBase {
         if(t.fx===undefined)t.fx=beam(p,q);
         ParticleManager.SetParticleControl(t.fx,0,Vector(p.x,p.y,p.z+85));
         ParticleManager.SetParticleControl(t.fx,1,Vector(q.x,q.y,q.z+75));
-        const near=d<=(this.has("qop_p_sip")?350:300);
+        const near=d<=(this.has("qop_p_sip")?375:300);
         if(!near&&d<=800)return true;
         const interval=Math.max(0.1,a.GetSpecialValueFor("damage_interval")),left=debuff.GetRemainingTime();
         const elapsed=Math.max(0,debuff.GetDuration()-left);
@@ -166,13 +166,14 @@ export class QueenLegends extends ModBase {
         let dealt=0;
         for(let i=0;i<ticks&&live(u);i++)dealt+=ApplyDamage({attacker:h,victim:u,ability:a,damage:a.GetSpecialValueFor("duration_damage"),damage_type:DamageTypes.MAGICAL});
         if(near&&live(h))h.Heal(dealt,a);
-        if(!near&&live(u)&&this.has("qop_p_venom"))ApplyDamage({attacker:h,victim:u,ability:a,damage:60,damage_type:DamageTypes.MAGICAL});
+        if(!near&&live(h)&&this.has("qop_p_sip"))h.Heal(dealt*0.3,a);
+        if(!near&&live(u)&&this.has("qop_p_venom"))ApplyDamage({attacker:h,victim:u,ability:a,damage:Math.min(120,u.GetMaxHealth()*0.04),damage_type:DamageTypes.MAGICAL});
         return false;
     }
     private slice(a:CDOTABaseAbility,p:Vector,q:Vector){
         const h=this.GetParent(),len=distance(p,q);
         if(len<1)return;
-        const width=this.has("qop_p_rush")?145:105;
+        const width=this.has("qop_p_rush")?140:105;
         legendCue(h,"queenofpain_w",q,0.5);
         for(const sign of [-1,1]){
             const dx=sign*width*(p.y-q.y)/len,dy=sign*width*(q.x-p.x)/len;
@@ -182,8 +183,8 @@ export class QueenLegends extends ModBase {
             const x=u.GetAbsOrigin(),along=((x.x-p.x)*(q.x-p.x)+(x.y-p.y)*(q.y-p.y))/len;
             if(along<0||along>len)continue;
             ApplyDamage({attacker:h,victim:u,ability:a,damage:h.GetAverageTrueAttackDamage(u),damage_type:DamageTypes.PHYSICAL});
-            if(live(u)&&real(u)&&distance(q,x)<=(this.stats().awake?400:250))
-                u.AddNewModifier(h,a,WING,{duration:this.has("qop_p_masquerade")?1.8:1.4});
+            if(live(u)&&real(u)&&distance(q,x)<=(this.stats().awake?400:250)+(this.has("qop_p_rush")?75:0))
+                u.AddNewModifier(h,a,WING,{duration:this.has("qop_p_masquerade")?1.9:1.4});
         }
     }
     GetModifierTotal_ConstantBlock(e:ModifierAttackEvent){
@@ -207,7 +208,7 @@ export class QueenLegends extends ModBase {
         if(b.source&&this.has("qop_p_haste")){
             const w=h.FindAbilityByName(W);
             if(w&&w.GetCooldownTimeRemaining()>0){
-                const left=w.GetCooldownTimeRemaining()-1;
+                const left=w.GetCooldownTimeRemaining()-1.5;
                 w.EndCooldown();
                 if(left>0)w.StartCooldown(left);
             }
@@ -239,7 +240,10 @@ export class QueenLegends extends ModBase {
         for(const [u,end] of w.finish){
             if(t<end)continue;
             w.finish.delete(u);
-            if(enemy(h,u))ApplyDamage({attacker:h,victim:u,ability:w.skill,damage:w.damage*(this.has("qop_p_encore")?0.5:0.35),damage_type:DamageTypes.PURE});
+            if(enemy(h,u)){
+                const scale=this.has("qop_p_encore")?(real(u)&&u.GetHealth()<u.GetMaxHealth()/2?0.6:0.5):0.35;
+                ApplyDamage({attacker:h,victim:u,ability:w.skill,damage:w.damage*scale,damage_type:DamageTypes.PURE});
+            }
         }
         if(w.done){if(w.finish.size===0)this.closeWave();return;}
         const dt=Math.min(t,w.start+0.95)-w.last;
@@ -268,7 +272,7 @@ export class QueenLegends extends ModBase {
             w.hit.add(u);
             ApplyDamage({attacker:h,victim:u,ability:w.skill,damage:w.damage,damage_type:DamageTypes.PURE});
             if(!live(u))continue;
-            const center=Math.abs(side)<=95+(this.has("qop_p_deafen")?40:0),sign=side<0?-1:1;
+            const center=Math.abs(side)<=95+(this.has("qop_p_deafen")?35:0),sign=side<0?-1:1;
             const origin=center?point(q,-100*x,-100*y):point(q,sign*y*100,-sign*x*100);
             const duration=center?0.32:w.skill.GetSpecialValueFor("knockback_duration");
             u.AddNewModifier(h,w.skill,"modifier_knockback",{center_x:origin.x,center_y:origin.y,center_z:origin.z,
