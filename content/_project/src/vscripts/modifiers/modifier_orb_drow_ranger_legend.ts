@@ -106,8 +106,10 @@ export class DrowLegends extends ModBase {
             }
         } else if(this.owned(fan)){
             const total=Math.max(2,a.GetSpecialValueFor("wave_count"));
-            this.cast={axis,total,next:0,at:t+0.08,interval:Math.max(0.1,(a.GetChannelTime()-0.22)/(total-1)),skill:a};
-            legendCue(h,"drow_ranger_e",p,a.GetChannelTime());
+            const channel=a.GetChannelTime();
+            const duration=channel>0?channel:a.GetSpecialValueFor("AbilityChannelTime");
+            this.cast={axis,total,next:0,at:t+0.08,interval:Math.max(0.1,(duration-0.22)/(total-1)),skill:a};
+            legendCue(h,"drow_ranger_e",p,duration);
         }
     }
     private reflect(u:CDOTA_BaseNPC,raw:number){
@@ -187,7 +189,8 @@ export class DrowLegends extends ModBase {
     private volley(h:CDOTA_BaseNPC,t:number){
         const c=this.cast;
         if(!c||t<c.at)return;
-        if(!h.IsChanneling()||h.GetCurrentActiveAbility()!==c.skill){this.cast=undefined;return;}
+        // Moving Multishot uses its own modifier even when IsChanneling() is false.
+        if(!h.HasModifier("modifier_drow_ranger_multishot")&&(!h.IsChanneling()||h.GetCurrentActiveAbility()!==c.skill)){this.cast=undefined;return;}
         const skill=c.skill,origin=h.GetAbsOrigin(),last=c.next===c.total-1;
         const angle=skill.GetSpecialValueFor("arrow_angle")*Math.PI/180*(1-0.64*c.next/(c.total-1));
         const count=Math.max(3,skill.GetSpecialValueFor("arrow_count_per_wave"));

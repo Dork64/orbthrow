@@ -71,6 +71,18 @@ describe("Drow Ranger",()=>{
         u.pos=p(760);tick(10.2);tick(10.5);
         expect(damage.mock.calls.map(c=>c[0].damage)).toEqual([240,400]);
     });
+    it("E в движении отслеживает штатный модификатор и длительность из KV",()=>{
+        const {m,h,skills,cast,tick}=fixture();
+        skills.E.GetChannelTime=()=>0;
+        const special=skills.E.GetSpecialValueFor;
+        skills.E.GetSpecialValueFor=(k:string)=>k==="AbilityChannelTime"?1.75:special(k);
+        h.HasModifier=(name:string)=>name==="modifier_drow_ranger_multishot";
+        cast("E");tick(10.09);
+        expect(m.waves).toHaveLength(1);
+        expect(m.cast.interval).toBeCloseTo(0.765);
+        h.HasModifier=()=>false;tick(10.9);
+        expect(m.cast).toBeUndefined();
+    });
     it("E сохраняет выпущенные стрелы, прерывание отменяет следующие",()=>{
         const {m,h,cast,tick}=fixture();h.IsChanneling=()=>true;cast("E");tick(10.09);
         h.IsChanneling=()=>false;tick(10.55);tick(11);

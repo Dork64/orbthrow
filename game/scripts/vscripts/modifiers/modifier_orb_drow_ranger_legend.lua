@@ -250,23 +250,17 @@ function DrowLegends.prototype.OnAbilityExecuted(self, e)
             2,
             a:GetSpecialValueFor("wave_count")
         )
+        local channel = a:GetChannelTime()
+        local duration = channel > 0 and channel or a:GetSpecialValueFor("AbilityChannelTime")
         self.cast = {
             axis = axis,
             total = total,
             next = 0,
             at = t + 0.08,
-            interval = math.max(
-                0.1,
-                (a:GetChannelTime() - 0.22) / (total - 1)
-            ),
+            interval = math.max(0.1, (duration - 0.22) / (total - 1)),
             skill = a
         }
-        legendCue(
-            h,
-            "drow_ranger_e",
-            p,
-            a:GetChannelTime()
-        )
+        legendCue(h, "drow_ranger_e", p, duration)
     end
 end
 function DrowLegends.prototype.reflect(self, u, raw)
@@ -462,7 +456,7 @@ function DrowLegends.prototype.volley(self, h, t)
     if not c or t < c.at then
         return
     end
-    if not h:IsChanneling() or h:GetCurrentActiveAbility() ~= c.skill then
+    if not h:HasModifier("modifier_drow_ranger_multishot") and (not h:IsChanneling() or h:GetCurrentActiveAbility() ~= c.skill) then
         self.cast = nil
         return
     end
